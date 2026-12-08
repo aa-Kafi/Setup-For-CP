@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CP Codebook — Complete 2025</title>
+
+<!-- Syntax Highlighting (monochrome, set in CSS) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+<!-- Line Numbers Plugin -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+
+<!-- KaTeX for Math Rendering -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Setup Highlight.js for code blocks
+    document.querySelectorAll('pre').forEach((el) => {
+      if (!el.querySelector('code')) {
+        const code = document.createElement('code');
+        code.className = 'language-cpp';
+        code.innerHTML = el.innerHTML;
+        el.innerHTML = '';
+        el.appendChild(code);
+      } else {
+        el.querySelector('code').classList.add('language-cpp');
+      }
+    });
+    
+    hljs.highlightAll();
+    hljs.initLineNumbersOnLoad({ singleLine: true });
+
+    // 2. Setup KaTeX for Math formatting
+    renderMathInElement(document.body, {
+        delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "$", right: "$", display: false}
+        ],
+        throwOnError: false
+    });
+  });
+</script>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.76px; line-height: 1.35; background: #fff; color: #000; }
+.page { width: 210mm; margin: 0 auto; padding: 6mm 5mm; column-count: 2; column-gap: 4mm; column-rule: 1px solid #000; }
+h1 { font-size: 17.92px; text-align: center; column-span: all; color: #000; }
+h2 { font-size: 13.44px; color: #000; border-top: 2px solid #000; border-bottom: 1px solid #000; padding: 1px 2px; margin: 4px 0 1px 0; break-after: avoid; page-break-after: avoid; }
+h3 { font-size: 11.76px; color: #000; border-bottom: 1px solid #000; margin: 3px 0 1px 0; break-after: avoid; page-break-after: avoid; font-weight: bold; }
+.toc { border: 1px solid #000; padding: 4px; margin-bottom: 6px; column-span: all; }
+.toc ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; font-size: 11.2px; font-weight: bold; }
+.toc a { text-decoration: none; color: #000; }
+pre { border-left: 2px solid #000; padding: 2px 4px; margin: 1px 0 2px 0; font-family: 'Consolas','Courier New',monospace; font-size: 11.2px; line-height: 1.22; white-space: pre-wrap; word-wrap: break-word; word-break: break-all; break-inside: avoid; page-break-inside: avoid; }
+pre code.hljs { white-space: pre-wrap; word-wrap: break-word; background: none; padding: 0; color: #000; }
+.hljs-keyword, .hljs-type, .hljs-built_in { font-weight: bold; }
+.hljs-comment { font-style: italic; }
+.hljs-ln { width: 100%; border-collapse: collapse; }
+.hljs-ln td { padding: 0; border: none; vertical-align: top; background: none; }
+.hljs-ln-numbers { width: 1px; white-space: nowrap; text-align: right; color: #000; border-right: 1px solid #000 !important; padding-right: 3px !important; user-select: none; }
+.hljs-ln-code { padding-left: 5px !important; }
+.katex { font-size: 1.05em; }
+table { break-inside: avoid; border-collapse: collapse; width: 100%; margin: 1px 0; font-size: 10.64px; }
+th { color: #000; padding: 1px 2px; text-align: left; border-bottom: 1px solid #000; border-top: 1px solid #000; }
+td { padding: 1px 2px; border-bottom: 1px solid #999; }
+.f { border: 1px solid #000; padding: 2px 4px; margin: 1px 0 2px 0; font-size: 10.64px; break-inside: avoid; }
+.note { border: 1px dashed #000; padding: 2px 3px; margin: 1px 0 2px 0; font-size: 10.64px; break-inside: avoid; }
+
+@page {
+  size: A4;
+  margin: 15mm 8mm 8mm 8mm;
+  @top-left { content: "Abdullah Al Kafi | Roll: 202516060"; font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; font-weight: bold; color: #000; }
+  @top-right { content: "Page " counter(page); font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; color: #000; }
+}
+
+@media print {
+  body { background: #fff; }
+  .page { margin: 0; padding: 0; width: auto; }
+  pre, h2, h3, .f, .note { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div style="column-span: all; display: flex; align-items: flex-end; border-bottom: 2px solid #000; padding-bottom: 6px; margin-bottom: 8px;">
+  <div style="flex: 1; font-size: 11px; font-weight: bold; color: #000; line-height: 1.3;">
+    Abdullah Al Kafi<br>
+    MIST EEE-23
+  </div>
+  <h1 style="flex: 2; border: none; margin: 0; padding: 0; text-align: center;">Complete Competitive Programming Codebook</h1>
+  <!-- This empty div acts as a counterweight to keep the h1 perfectly centered -->
+  <div style="flex: 1;"></div>
+</div>
+<div class="toc">
+  <ul>
+    <li><a href="#sec-0">0 — Setup</a></li>
+    <li><a href="#sec-1">1 — Math Formulas</a></li>
+    <li><a href="#sec-2">2 — Number Theory</a></li>
+    <li><a href="#sec-3">3 — Data Structures</a></li>
+    <li><a href="#sec-4">4 — String Algorithms</a></li>
+    <li><a href="#sec-5">5 — Dynamic Programming</a></li>
+    <li><a href="#sec-6">6 — Graph Theory</a></li>
+    <li><a href="#sec-7">7 — Geometry</a></li>
+    <li><a href="#sec-8">8 — Game Theory</a></li>
+    <li><a href="#sec-9">9 — Algorithms &amp; Misc</a></li>
+    <li><a href="#sec-10">10 — Quick Reference</a></li>
+  </ul>
+</div>
+
+<h2 id="sec-0">0 — Setup</h2>
+<h3>C++ Template</h3>
+<pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+#ifndef ONLINE_JUDGE
+#include "ndebug.h"
+#else
+#define debug(...) 1
+#endif
+
+using ll = long long;
+using ld = long double;
+using ull = unsigned long long;
+using pll = pair&lt;ll, ll&gt;;
+using vl = vector&lt;ll&gt;;
+using vi = vector&lt;int&gt;;
+using pii = pair&lt;int, int&gt;;
+
+#define fi first
+#define se second
+#define pb push_back
+#define all(x) (x).begin(), (x).end()
+
+const int INF = 1e9 + 7;
+const ll LINF = 1e18 + 7;
+const int MOD = 998244353;
+const double PI = acos(-1.0);
+
+void solve() {
+   
+}
+
+int main() {
+	ios_base::sync_with_stdio(false); cin.tie(NULL);
+	
+	int t = 1;
+	cin &gt;&gt; t; 
+	for (ll T=1; T&lt;=t; T++) {
+		//cout&lt;&lt;"Case "&lt;&lt;T&lt;&lt;": ";
+		solve();
+	}
+	return 0;
+}</code></pre>
+
+<h3>Fast I/O</h3>
+<pre><code>// #pragma GCC optimize("O3,unroll-loops")
+// #pragma GCC target("avx2,bmi,bmi2,lzcnt,popcnt")
+// Python:
+import sys
+input = sys.stdin.readline
+sys.stdout.write("...\n")
+// Bulk read:
+data=sys.stdin.read().split(); idx=0
+def rd(): global idx; idx+=1; return data[idx-1]</code></pre>
+
+<h3>VSCode keybindings.json</h3>
+<pre>{
+  "key": "f5",
+  "command": "workbench.action.terminal.sendSequence",
+  "args": {
+    "text": "clear && g++ ${fileBasenameNoExtension}.cpp -o ${fileBasenameNoExtension} && ./${fileBasenameNoExtension} < in.txt > out.txt\n"
+  }
+}</pre>
+<!-- testdebug.h -->
+<h3>ndebug.h</h3>
+<pre><code>#ifndef ONLINE_JUDGE
+template&lt;class A, class B&gt; ostream&amp; operator&lt;&lt;(ostream&amp;, const pair&lt;A, B&gt;&amp;);
+template&lt;class T, class = enable_if_t&lt;!is_convertible_v&lt;T, string_view&gt;&gt;&gt;
+auto operator&lt;&lt;(ostream&amp; o, const T&amp; v) -&gt; decltype(begin(v), o) {
+    o &lt;&lt; '{'; auto s = "";
+    for (auto&amp;&amp; x : v) o &lt;&lt; s &lt;&lt; x, s = ", ";
+    return o &lt;&lt; '}';
+}
+template&lt;class A, class B&gt; ostream&amp; operator&lt;&lt;(ostream&amp; o, const pair&lt;A, B&gt;&amp; p) {
+    return o &lt;&lt; '(' &lt;&lt; p.first &lt;&lt; ", " &lt;&lt; p.second &lt;&lt; ')';
+}
+template&lt;class... T&gt; void dbg(const T&amp;... x) {
+    [[maybe_unused]] auto s = "";
+    ((cerr &lt;&lt; s &lt;&lt; x, s = ", "), ...);
+    cerr &lt;&lt; '\n';
+}
+#define debug(...) do { cerr &lt;&lt; "L" &lt;&lt; __LINE__ &lt;&lt; " [" &lt;&lt; #__VA_ARGS__ &lt;&lt; "]: "; dbg(__VA_ARGS__); } while (0)
+#define debug_grid(...) do { cerr &lt;&lt; "L" &lt;&lt; __LINE__ &lt;&lt; " " #__VA_ARGS__ ":\n"; for (auto&amp;&amp; r : (__VA_ARGS__)) cerr &lt;&lt; "  " &lt;&lt; r &lt;&lt; '\n'; } while (0)
+#else
+#define debug(...) ((void)0)
+#define debug_grid(...) ((void)0)
+#endif</code></pre>
+<h3>Stress Test (stress.sh)</h3>
+<pre>#!/usr/bin/env bash
+# ./stress.sh main brute gen N
+g++ -O2 "$1".cpp -o "$1"; g++ -O2 "$2".cpp -o "$2"; g++ -O2 "$3".cpp -o "$3"
+for ((i=0;i&lt;$4;i++)); do
+    ./"$3" &gt; input.txt
+    ./"$1" &lt; input.txt &gt; out_main.txt
+    ./"$2" &lt; input.txt &gt; out_brute.txt
+    if ! cmp -s out_main.txt out_brute.txt; then
+        echo "DIFF on test $i"; cat input.txt; exit 1; fi
+done; echo "All $4 tests passed!"</pre>
+
+<h3>vimrc</h3>
+<pre>set nocp | filetype plugin indent on | syntax on
+set tabstop=4 shiftwidth=4 expandtab
+map &lt;F5&gt; :!g++ -O2 -std=c++17 % -o %:r &amp;&amp; ./%:r &lt; in.txt &gt; out.txt&lt;CR&gt;
+nnoremap &lt;A-j&gt; :m .+1&lt;CR&gt;== | nnoremap &lt;A-k&gt; :m .-2&lt;CR&gt;==
+vnoremap &lt;A-j&gt; :m '&gt;+1&lt;CR&gt;gv= | vnoremap &lt;A-k&gt; :m '&lt;-2&lt;CR&gt;gv=</pre>
+
+<div class="note">
+Checklist: ✓ Brute first ✓ Reset globals per TC ✓ Check L&gt;R ✓ Overflow (use ll) ✓ Re-read problem ✓ Both directed/undirected ✓ Back-track when stuck
+</div>
+
+<!-- ═════════════════ 1 FORMULAS ═════════════════ -->
+<h2 id="sec-1">1 — Math Formulas</h2>
+<h3>Areas, Volumes, Surface Areas</h3>
+<table>
+<tr><th>Shape</th><th>Area</th><th>Volume</th><th>Surface Area</th></tr>
+<tr><td>Rectangle</td><td>$l \times w$</td><td>—</td><td>—</td></tr>
+<tr><td>Triangle</td><td>$\frac{1}{2}bh$</td><td>—</td><td>—</td></tr>
+<tr><td>Parallelogram</td><td>$b \times h$</td><td>—</td><td>—</td></tr>
+<tr><td>Circle</td><td>$\pi r^2$</td><td>—</td><td>$2\pi r$</td></tr>
+<tr><td>Cube</td><td>—</td><td>$s^3$</td><td>$6s^2$</td></tr>
+<tr><td>Rect Prism</td><td>—</td><td>$lwh$</td><td>$2(lw+lh+wh)$</td></tr>
+<tr><td>Cylinder</td><td>—</td><td>$\pi r^2 h$</td><td>$2\pi r(r+h)$</td></tr>
+<tr><td>Sphere</td><td>—</td><td>$\frac{4}{3}\pi r^3$</td><td>$4\pi r^2$</td></tr>
+<tr><td>Cone</td><td>—</td><td>$\frac{1}{3}\pi r^2 h$</td><td>$\pi r(r+l)$</td></tr>
+<tr><td>Pyramid</td><td>—</td><td>$\frac{1}{3}Ah$</td><td>$A + \frac{1}{2}Pl$</td></tr>
+</table>
+
+<h3>Polygon Area (Shoelace) &amp; Pick's Theorem</h3>
+<div class="f">
+Shoelace: $A = \frac{1}{2} \left| \sum (x_i y_{i+1} - x_{i+1} y_i) \right|$ ($i$ wraps around)<br>
+Pick's: $A = I + \frac{B}{2} - 1$ ($I$=interior lattice pts, $B$=boundary lattice pts)<br>
+Interior pts: $I = A - \frac{B}{2} + 1$
+</div>
+
+<h3>Triangles</h3>
+<div class="f">
+$s = \frac{a+b+c}{2}$ (semi-perimeter)<br>
+Area (Heron): $A = \sqrt{s(s-a)(s-b)(s-c)}$<br>
+Circumradius: $R = \frac{abc}{4A}$ &nbsp;|&nbsp; Inradius: $r = \frac{A}{s}$<br>
+Median: $m_a = \frac{1}{2}\sqrt{2b^2 + 2c^2 - a^2}$<br>
+Angle bisector: $t_a = \frac{\sqrt{bc[(b+c)^2 - a^2]}}{b+c}$
+</div>
+
+<h3>Trigonometry</h3>
+<div class="f">
+$\sin(A \pm B) = \sin A \cos B \pm \cos A \sin B$<br>
+$\cos(A \pm B) = \cos A \cos B \mp \sin A \sin B$<br>
+$\tan(A \pm B) = \frac{\tan A \pm \tan B}{1 \mp \tan A \tan B}$<br>
+$\sin 2\theta = 2\sin\theta\cos\theta$ &nbsp;|&nbsp; $\cos 2\theta = \cos^2\theta - \sin^2\theta$<br>
+$\tan 2\theta = \frac{2\tan\theta}{1-\tan^2\theta}$<br>
+$\sin\left(\frac{\theta}{2}\right) = \pm\sqrt{\frac{1-\cos\theta}{2}}$ &nbsp;|&nbsp; $\cos\left(\frac{\theta}{2}\right) = \pm\sqrt{\frac{1+\cos\theta}{2}}$<br>
+$\tan\left(\frac{\theta}{2}\right) = \frac{1-\cos\theta}{\sin\theta}$<br>
+$\sin r + \sin w = 2\sin\left(\frac{r+w}{2}\right)\cos\left(\frac{r-w}{2}\right)$<br>
+$\cos r + \cos w = 2\cos\left(\frac{r+w}{2}\right)\cos\left(\frac{r-w}{2}\right)$<br>
+$(V+W)\tan\left(\frac{r-w}{2}\right) = (V-W)\tan\left(\frac{r+w}{2}\right)$ ($V,W$=opposite sides)<br>
+$a\cos X + b\sin X = r\cos(X-\varphi)$, $a\sin X - b\cos X = r\sin(X-\varphi)$<br>
+where $r = \sqrt{a^2+b^2}$, $\varphi = \text{atan2}(b,a)$<br>
+Law of Sines: $\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R$<br>
+Law of Cosines: $a^2 = b^2 + c^2 - 2bc \cos A$<br>
+Law of Tangents: $\frac{a+b}{a-b} = \frac{\tan(\frac{A+B}{2})}{\tan(\frac{A-B}{2})}$
+</div>
+
+<h3>Sum Formulas</h3>
+<div class="f">
+$c^k + c^{k+1} + \dots + c^n = \frac{c^{n+1}-c^k}{c-1}$ for $c \neq 1$<br>
+$1+2+\dots+n = \frac{n(n+1)}{2}$ &nbsp;|&nbsp; $1^2+2^2+\dots+n^2 = \frac{n(n+1)(2n+1)}{6}$<br>
+$1^3+\dots+n^3 = \left[\frac{n(n+1)}{2}\right]^2$ &nbsp;|&nbsp; $1^4+\dots+n^4 = \frac{n(n+1)(2n+1)(3n^2+3n-1)}{30}$<br>
+Sum first $n$ odd $= n^2$ &nbsp;|&nbsp; Sum $[l,r] = \frac{(l+r)(r-l+1)}{2}$<br>
+Arith $S_n = \frac{n}{2}(2a+(n-1)d)$ &nbsp;|&nbsp; Geo $S_n = \frac{a(r^n-1)}{r-1}$
+</div>
+
+<h3>Logarithms</h3>
+<div class="f">
+$\log_b 1 = 0$ &nbsp;|&nbsp; $\log_b b = 1$ &nbsp;|&nbsp; $b^{\log_b a} = a$<br>
+$\log_a b = \frac{1}{\log_b a}$ &nbsp;|&nbsp; $\log_a x = \frac{\log_b x}{\log_b a}$<br>
+$\log_b(AB) = \log_b A + \log_b B$ &nbsp;|&nbsp; $\log_b\left(\frac{A}{B}\right) = \log_b A - \log_b B$<br>
+$\log_a c = \log_a b \cdot \log_b c$ &nbsp;|&nbsp; $\log_b A^x = x \log_b A$<br>
+$\log_b a$ in code: <code>log2(a)/log2(b)</code>
+</div>
+
+<h3>Special Series &amp; Sequences</h3>
+<div class="f">
+<b>Catalan:</b> $C_n = \frac{1}{n+1} \binom{2n}{n} = \frac{(2n)!}{(n+1)!n!} \rightarrow 1, 1, 2, 5, 14, 42, 132, 429, 1430 \dots$<br>
+$C_n = C_0 C_{n-1} + C_1 C_{n-2} + \dots + C_{n-1} C_0$<br>
+Uses, $C_{n,k}$ &amp; Narayana: see Catalan Counting Reference (section 10)<br>
+<b>Derangement:</b> $D(n) = (n-1)(D(n-2) + D(n-1)), D(0)=1, D(1)=0$<br>
+$D(n) = n! \sum_{k=0}^{n} \frac{(-1)^k}{k!} \approx \lfloor \frac{n!}{e} + \frac{1}{2} \rfloor$<br>
+Series: 0, 1, 2, 9, 44, 265, 1854, 14833, 133496 \dots<br>
+<b>Fibonacci:</b> $F_n = \frac{\varphi^n - \psi^n}{\sqrt{5}}, \varphi = \frac{1+\sqrt{5}}{2} \approx 1.618, \psi = \frac{1-\sqrt{5}}{2}$<br>
+1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584 \dots<br>
+<b>Stirling 1st $S_1(n,k)$:</b> count permutations of $n$ with $k$ cycles<br>
+$S_1(n,k) = (n-1)S_1(n-1,k) + S_1(n-1,k-1)$; $S_1(0,0)=1$; $S_1(n,0)=S_1(0,n)=0$<br>
+$S_1(n,1) = (n-1)!$ &nbsp;|&nbsp; $\sum S_1(n,k) = n!$<br>
+<b>Stirling 2nd $S_2(n,k)$:</b> partition $n$ objects into $k$ non-empty subsets<br>
+$S_2(n,k) = k S_2(n-1,k) + S_2(n-1,k-1)$; $S_2(n,2) = 2^{n-1}-1$<br>
+$S_2(n,k) \cdot k!$ = ways to color $n$ nodes with $k$ colors (all used)<br>
+<b>Bell $B(n)$:</b> $B(n+1) = \sum \binom{n}{k} B(k)$; $B(n) = \sum S_2(n,k)$<br>
+1, 1, 2, 5, 15, 52, 203, 877, 4140 \dots<br>
+$B(p^m+n) \equiv mB(n) + B(n+1) \pmod{p}$<br>
+<b>Eulerian $E(n,k)$:</b> permutations of $1..n$ with exactly $k$ ascents<br>
+$E(n,k) = (n-k)E(n-1,k-1) + (k+1)E(n-1,k)$; $E(n,0)=E(n,n-1)=1$<br>
+$E(n,1) = 2^n - n - 1$ &nbsp;|&nbsp; $E(n,k) = E(n, n-1-k)$ (symmetry)<br>
+<b>Stars &amp; Bars:</b> $x_1+\dots+x_k = n$, $x_i &gt; 0 \implies \binom{n-1}{k-1}$; $x_i \ge 0 \implies \binom{n+k-1}{k-1}$<br>
+<b>Burnside:</b> configs $= \frac{1}{|G|} \sum_{g \in G} |X^g|$<br>
+For rotational symmetry: $g(n) = \frac{1}{n} \sum_{k|n} \phi\left(\frac{n}{k}\right) f(k)$
+</div>
+
+<h3>Number Theory Facts</h3>
+<div class="f">
+Fermat: $a^{p-1} \equiv 1 \pmod{p}$, $p$ prime, $p \nmid a$<br>
+Wilson: $(p-1)! \equiv -1 \pmod{p}$<br>
+CRT: $x \equiv r_i \pmod{m_i} \implies$ unique mod $\text{lcm}$ if $(r_2-r_1) \pmod{\gcd(m_1,m_2)} = 0$<br>
+Lucas: $\binom{n}{k} \equiv \binom{n \bmod p}{k \bmod p} \binom{\lfloor n/p \rfloor}{\lfloor k/p \rfloor} \pmod{p}$<br>
+$\gcd(a^n-1, a^m-1) = a^{\gcd(n,m)} - 1$<br>
+$\phi(mn) = \frac{\phi(m)\phi(n)d}{\phi(d)}$, $d = \gcd(m,n)$<br>
+$\sum_{d|N} \phi(d) = N$ &nbsp;|&nbsp; $\sum_{i=1}^n \gcd(i,n) = \sum_{d|n} d \cdot \phi\left(\frac{n}{d}\right)$<br>
+Div-by-11: $(\text{sum odd pos digits}) - (\text{sum even pos digits}) \equiv 0 \pmod{11}$<br>
+$\lceil \frac{a}{b} \rceil = \lfloor \frac{a-1}{b} \rfloor + 1$ &nbsp;|&nbsp; $\lfloor \frac{\lfloor n/a \rfloor}{b} \rfloor = \lfloor \frac{n}{ab} \rfloor$<br>
+Natural sum $[l,r]$: $\frac{l+r}{2}(r-l+1)$<br>
+Möbius Inversion: $g(n) = \sum_{d|n} f(d) \iff f(n) = \sum_{d|n} \mu(d)g\left(\frac{n}{d}\right)$<br>
+$\mu(n) = 0$ if not squarefree, $(-1)^k$ if $k$ prime factors<br>
+$\sum_{d|n} \mu(d) = [n=1]$ &nbsp;|&nbsp; $\phi(n) = \sum_{d|n} \mu(d) \frac{n}{d}$<br>
+Gauss Circle: $N(r) = 1 + 4\sum_{i=0}^\infty \left( \lfloor \frac{r^2}{4i+1} \rfloor - \lfloor \frac{r^2}{4i+3} \rfloor \right)$<br>
+</div>
+
+<h3>Probability &amp; Expectation</h3>
+<div class="f">
+$E(X) = \sum x \cdot P(X=x)$ &nbsp;|&nbsp; $\text{Var}(X) = E(X^2) - (E(X))^2$<br>
+$E(aX+bY) = aE(X) + bE(Y)$ (linearity, always holds)<br>
+$\text{Var}(aX+bY) = a^2\text{Var}(X) + b^2\text{Var}(Y)$ (if independent)<br>
+Binomial $\text{Bin}(n,p)$: $P(k) = \binom{n}{k}p^k(1-p)^{n-k}$, $\mu=np$, $\sigma^2=np(1-p)$<br>
+First success $\text{Fs}(p)$: $P(k) = p(1-p)^{k-1}$, $\mu = \frac{1}{p}$, $\sigma^2 = \frac{1-p}{p^2}$<br>
+Poisson $\text{Po}(\lambda)$: $P(k) = \frac{e^{-\lambda}\lambda^k}{k!}$, $\mu = \sigma^2 = \lambda$<br>
+$E[\text{geometric trials to success}] = \frac{1}{p}$
+</div>
+
+<!-- ═════════════════ 2 NUMBER THEORY ═════════════════ -->
+<h2 id="sec-2">2 — Number Theory</h2>
+
+<h3>Binary Exponentiation</h3>
+<pre>// a^b mod m
+ll power(ll base,ll exp,ll mod=MOD){
+    ll res=1; base%=mod;
+    for(;exp;exp>>=1){if(exp&1)res=res*base%mod;base=base*base%mod;}
+    return res;}
+// a^(b^c) mod p (p prime, Fermat's little theorem):
+// power(a, power(b,c,p-1), p)
+// Float power trick: int x=(int)(pow(base,power)+1e-9);</pre>
+
+<h3>GCD / LCM</h3>
+<pre>ll lcm(ll a,ll b){return a/__gcd(a,b)*b;}
+// Built-in: __gcd(a,b) / std::gcd(a,b) (C++17)</pre>
+
+<h3>Extended GCD</h3>
+<pre>// Returns gcd; x,y s.t. ax+by=gcd(a,b)
+ll extgcd(ll a,ll b,ll&x,ll&y){
+    if(!b){x=1;y=0;return a;}
+    ll x1,y1,g=extgcd(b,a%b,x1,y1);
+    x=y1; y=x1-(a/b)*y1; return g;}
+// Mod inverse when gcd(a,m)=1:
+// extgcd(a,m,x,y); inv=(x%m+m)%m;</pre>
+
+<h3>Modular Inverse &amp; Operations</h3>
+<pre>ll modinv(ll a,ll mod=MOD){return power(a,mod-2,mod);}
+// Precompute inv[1..N] O(N):
+inv[1]=1;
+for(int i=2;i&lt;=N;i++) inv[i]=(mod-mod/i)*inv[mod%i]%mod;
+
+ll madd(ll a,ll b,ll m=MOD){return(a+b)%m;}
+ll msub(ll a,ll b,ll m=MOD){return((a-b)%m+m)%m;}
+ll mmul(ll a,ll b,ll m=MOD){return a%m*(b%m)%m;}
+ll mdiv(ll a,ll b,ll m=MOD){return mmul(a,modinv(b,m),m);}
+// 128-bit mul: (__int128)a*b%m
+// String mod:
+int strmod(const string&s,int m){
+    int r=0;for(char c:s)r=(10LL*r+c-'0')%m;return r;}</pre>
+
+<h3>nCr — Precomputed (more space, less time)</h3>
+<pre>const int MAXF=2e6+5;
+ll fact[MAXF],inv_fact[MAXF],inv2[MAXF];
+void preFact(ll mod=MOD){
+    inv2[1]=fact[0]=inv_fact[0]=1;
+    for(int i=2;i&lt;MAXF;i++) inv2[i]=(mod-mod/i)*inv2[mod%i]%mod;
+    for(int i=1;i&lt;MAXF;i++) fact[i]=fact[i-1]*i%mod;
+    for(int i=1;i&lt;MAXF;i++) inv_fact[i]=inv_fact[i-1]*inv2[i]%mod;}
+ll C(int n,int r,ll mod=MOD){
+    if(r&lt;0||r&gt;n||n&lt;0)return 0;
+    return fact[n]*inv_fact[r]%mod*inv_fact[n-r]%mod;}
+ll Perm(int n,int r){
+    if(r&lt;0||r&gt;n)return 0;
+    return fact[n]*inv_fact[n-r]%MOD;}</pre>
+
+<h3>Factorial mod p</h3>
+<pre>// n! mod p (p prime)
+ll factmod(ll n,ll p){
+    if(n>=p)return 0; ll res=1;
+    while(n>1){
+        res=res*power(p-1,n/p,p)%p;
+        for(ll i=2;i&lt;=n%p;i++)res=res*i%p;
+        n/=p;}
+    return res%p;}</pre>
+
+<h3>Euler's Phi (Totient)</h3>
+<pre>ll phi(ll n){
+    ll res=n;
+    for(ll i=2;i*i&lt;=n;i++)if(n%i==0){
+        while(n%i==0)n/=i; res-=res/i;}
+    if(n>1)res-=res/n; return res;}
+// Sieve phi 1..N: see "Sieve Phi + Mobius" below
+// Fact: Σ_{d|n} φ(d)=n</pre>
+
+<h3>Sieve of Eratosthenes</h3>
+<pre>const int MAXP=1e7+5;
+vector&lt;int&gt; primes; bool notprime[MAXP];
+void sieve(int N=MAXP-1){
+    notprime[0]=notprime[1]=true;
+    for(int i=2;i&lt;=N;i++){
+        if(!notprime[i]){primes.push_back(i);
+            for(ll j=(ll)i*i;j&lt;=N;j+=i)notprime[j]=true;}}}</pre>
+
+<h3>Smallest Prime Factor (SPF)</h3>
+<pre>const int SPFN=1e7+5;
+int spf[SPFN];
+void spfSieve(){
+    iota(spf,spf+SPFN,0);
+    for(int i=2;(ll)i*i&lt;SPFN;i++) if(spf[i]==i)
+        for(int j=i*i;j&lt;SPFN;j+=i) if(spf[j]==j) spf[j]=i;}
+// Factorize in O(log n):
+map&lt;int,int&gt; factorize(int n){
+    map&lt;int,int&gt; f;
+    while(n>1){f[spf[n]]++;n/=spf[n];} return f;}
+// num_divisors=Π(eᵢ+1)
+// sum_divisors=Π((pᵢ^(eᵢ+1)−1)/(pᵢ−1))</pre>
+
+<h3>Segmented Sieve [L,R]</h3>
+<pre>// Call sieve() first to get small primes
+void segSieve(ll L,ll R){
+    vector&lt;bool&gt; isp(R-L+1,true);
+    if(L&lt;=1) isp[max(0LL,1-L)]=false;
+    for(ll p:primes){
+        if(p*p>R)break;
+        ll st=max(p*p,(L+p-1)/p*p);
+        for(ll j=st;j&lt;=R;j+=p) isp[j-L]=false;}
+    for(ll i=L;i&lt;=R;i++) if(isp[i-L]) cout&lt;&lt;i&lt;&lt;'\n';}</pre>
+
+<h3>Legendre Formula</h3>
+<pre>// Largest power of prime p dividing n!
+ll legendre(ll n,ll p){ll ans=0;while(n){n/=p;ans+=n;}return ans;}
+// Digits of n! in base B: floor(Σlog(i)/log(B))+1
+ll digitsNFact(ll n,ll B){
+    double ans=0;for(ll i=2;i&lt;=n;i++)ans+=log(i);return(ll)(ans/log(B))+1;}</pre>
+
+<h3>Sieve Phi + Mobius (combined)</h3>
+<pre>const int SMX=1e6+5;
+int phi2[SMX],mu[SMX];
+void sieveMobPhi(){
+    vector&lt;int&gt;primes2;vector&lt;bool&gt;comp(SMX,false);
+    phi2[1]=mu[1]=1;
+    for(int i=2;i&lt;SMX;i++){
+        if(!comp[i]){primes2.push_back(i);phi2[i]=i-1;mu[i]=-1;}
+        for(int p:primes2){if((ll)i*p&gt;=SMX)break;comp[i*p]=true;
+            if(i%p==0){phi2[i*p]=phi2[i]*p;mu[i*p]=0;break;}
+            phi2[i*p]=phi2[i]*(p-1);mu[i*p]=-mu[i];}}}</pre>
+
+<h3>Miller-Rabin Primality (deterministic)</h3>
+<pre>using u64=unsigned long long;
+u64 mulmod(u64 a,u64 b,u64 m){return(__uint128_t)a*b%m;}
+u64 powmod(u64 a,u64 b,u64 m){
+    u64 r=1;a%=m;for(;b;b>>=1){if(b&1)r=mulmod(r,a,m);a=mulmod(a,a,m);}return r;}
+bool millerTest(u64 n,u64 a){
+    if(n%a==0)return n==a;
+    u64 d=n-1;int r=0;while(d%2==0){d/=2;r++;}
+    u64 x=powmod(a,d,n);if(x==1||x==n-1)return true;
+    for(int i=0;i&lt;r-1;i++){x=mulmod(x,x,n);if(x==n-1)return true;}
+    return false;}
+bool millerRabin(u64 n){
+    if(n&lt;2)return false;
+    for(u64 a:{2,3,5,7,11,13,17,19,23,29,31,37})
+        if(n==a)return true; else if(n%a==0||!millerTest(n,a))return false;
+    return true;}</pre>
+
+<h3>Pollard's Rho (Factorization)</h3>
+<pre>u64 rho(u64 n){
+    if(n%2==0)return 2;
+    static mt19937_64 rg(chrono::steady_clock::now().time_since_epoch().count());
+    u64 x=rg()%(n-2)+2,y=x,c=rg()%(n-1)+1,d=1;
+    while(d==1){x=mulmod(x,x,n);x=(x+c)%n;
+        y=mulmod(y,y,n);y=(y+c)%n;y=mulmod(y,y,n);y=(y+c)%n;
+        d=__gcd(x>y?x-y:y-x,n);}
+    return d==n?rho(n):d;}
+map&lt;u64,int&gt; fullFactor(u64 n){
+    map&lt;u64,int&gt;f;
+    function&lt;void(u64)&gt;go=[&](u64 x){
+        if(x==1)return;if(millerRabin(x)){f[x]++;return;}
+        u64 d=x;while(d==x)d=rho(x);go(d);go(x/d);};
+    go(n);return f;}</pre>
+
+<h3>Chinese Remainder Theorem</h3>
+<pre>// x≡r1(mod m1), x≡r2(mod m2) → {x, lcm} or {-1,-1}
+pll crt(ll r1,ll m1,ll r2,ll m2){
+    ll g=__gcd(m1,m2);
+    if((r2-r1)%g!=0)return{-1,-1};
+    ll x,y; extgcd(m1/g,m2/g,x,y);
+    ll m=m1/g*m2;
+    ll ans=(r1+((__int128)(r2-r1)/g%(m2/g)*x%(m2/g))*m1)%m;
+    return{(ans%m+m)%m,m};}</pre>
+
+<h3>Divisor Count / Sum up to N</h3>
+<pre>vector&lt;int&gt; divCount(int N){// O(N logN)
+    vector&lt;int&gt;d(N+1,0);
+    for(int i=1;i&lt;=N;i++)for(int j=i;j&lt;=N;j+=i)d[j]++;return d;}
+// SOD/NOD in O(sqrt(N)):
+ll SOD_upto(ll N){ll res=0;
+    for(ll i=1;i&lt;=N;){ll q=N/i,j=N/q;
+        res+=q*(i+j)*(j-i+1)/2;i=j+1;}return res;}
+ll NOD_upto(ll N){ll res=0;
+    for(ll i=1;i*i&lt;=N;i++)res+=2*(N/i);
+    ll s=(ll)sqrt(N);if(s*s==N)res--;return res;}</pre>
+
+<h3>Inclusion-Exclusion (PIE)</h3>
+<pre>// Count [1,n] NOT divisible by any div[i]
+int PIE(vector&lt;int&gt;&divs,int n){
+    int m=divs.size(),ans=0;
+    for(int mask=1;mask&lt;(1&lt;&lt;m);mask++){
+        ll lcm=1;int bits=__builtin_popcount(mask);
+        for(int i=0;i&lt;m;i++) if(mask>>i&1)
+            lcm=lcm/__gcd(lcm,(ll)divs[i])*divs[i];
+        if(lcm>n)continue;
+        if(bits&1)ans+=n/lcm;else ans-=n/lcm;}
+    return n-ans;}</pre>
+
+<h3>Gauss Elimination (Real-valued)</h3>
+<pre>const double EPS=1e-9;
+int gauss(vector&lt;vector&lt;double&gt;&gt;&a,vector&lt;double&gt;&ans){
+    int n=a.size(),m=a[0].size()-1;
+    vector&lt;int&gt;where(m,-1);int row=0;
+    for(int col=0;col&lt;m&&row&lt;n;col++){
+        int sel=row;for(int i=row+1;i&lt;n;i++)
+            if(fabs(a[i][col])>fabs(a[sel][col]))sel=i;
+        if(fabs(a[sel][col])&lt;EPS)continue;
+        swap(a[sel],a[row]);where[col]=row;
+        double t=a[row][col];
+        for(int j=col;j&lt;=m;j++)a[row][j]/=t;
+        for(int i=0;i&lt;n;i++)if(i!=row){double c=a[i][col];
+            for(int j=col;j&lt;=m;j++)a[i][j]-=a[row][j]*c;}
+        row++;}
+    ans.assign(m,0);
+    for(int i=0;i&lt;m;i++)if(where[i]!=-1)ans[i]=a[where[i]][m];
+    return row; // check for contradictions separately
+}</pre>
+
+<h3>Gauss Elimination mod 2 (XOR basis)</h3>
+<pre>struct GaussMod2{
+    int n,m;vector&lt;bitset&lt;1005&gt;&gt;mat;
+    GaussMod2(int n,int m):n(n),m(m),mat(n){}
+    void set(int i,int j){mat[i][j]=1;}
+    int solve(){
+        int rank=0;
+        for(int col=0;col&lt;m;col++){
+            int piv=-1;for(int i=rank;i&lt;n;i++)if(mat[i][col]){piv=i;break;}
+            if(piv==-1)continue; swap(mat[rank],mat[piv]);
+            for(int i=0;i&lt;n;i++)if(i!=rank&&mat[i][col])mat[i]^=mat[rank];
+            rank++;}
+        return rank;}};
+// rank = dimension of solution space
+// n-rank = number of free variables</pre>
+
+<h3>Count Set Bits 1 to N</h3>
+<pre>ll setBitsTo(ll n){
+    ll cnt=0;
+    for(ll i=1;i&lt;=n;i&lt;&lt;=1){
+        ll x=(n+1)/(i&lt;&lt;1);cnt+=x*i;
+        if((n+1)%i&&(n&i))cnt+=(n+1)%i;}
+    return cnt;}
+</pre>
+
+<h3>Base Conversion</h3>
+<pre>const string DIG="0123456789ABCDEF";
+string toBase(ll n,int b){
+    if(n==0)return "0"; string s="";
+    while(n){s+=DIG[n%b];n/=b;}
+    reverse(all(s));return s;}
+ll fromBase(const string&s,int b){
+    ll r=0;for(char c:s){r*=b;r+=(c&lt;='9'?c-'0':c-'A'+10);}return r;}
+// e.g. toBase(255,16)="FF", fromBase("FF",16)=255</pre>
+
+<h3>Leap Year &amp; Calendar</h3>
+<pre>bool isLeap(int y){return(y%400==0)||(y%100!=0&&y%4==0);}
+int leapCount(int y){return y/4-y/100+y/400;}
+int leapsInRange(int l,int r){return leapCount(r)-leapCount(l-1);}
+// Day of week (0=Sun):
+int dayOfWeek(int d,int m,int y){
+    static int t[]={0,3,2,5,0,3,5,1,4,6,2,4};
+    if(m&lt;3)y--;
+    return(y+y/4-y/100+y/400+t[m-1]+d)%7;}</pre>
+
+<!-- ═════════════════ 3 DATA STRUCTURES ═════════════════ -->
+<h2 id="sec-3">3 — Data Structures</h2>
+<h3>Segment Tree (Lazy Range-Add, Range-Sum)</h3>
+<pre>struct SegTree{
+    int n;vector&lt;ll&gt;tree,lazy;
+    SegTree(int n):n(n),tree(4*n,0),lazy(4*n,0){}
+    void push(int v,int tl,int tr){if(!lazy[v])return;
+        int m=(tl+tr)/2;
+        tree[2*v]+=lazy[v]*(m-tl+1);lazy[2*v]+=lazy[v];
+        tree[2*v+1]+=lazy[v]*(tr-m);lazy[2*v+1]+=lazy[v];
+        lazy[v]=0;}
+    void build(vector&lt;int&gt;&a,int v=1,int tl=0,int tr=-1){
+        if(tr&lt;0)tr=n-1;if(tl==tr){tree[v]=a[tl];return;}
+        int m=(tl+tr)/2;build(a,2*v,tl,m);build(a,2*v+1,m+1,tr);
+        tree[v]=tree[2*v]+tree[2*v+1];}
+    void update(int l,int r,ll val,int v=1,int tl=0,int tr=-1){
+        if(tr&lt;0)tr=n-1;if(l>tr||r&lt;tl)return;
+        if(l&lt;=tl&&tr&lt;=r){tree[v]+=val*(tr-tl+1);lazy[v]+=val;return;}
+        push(v,tl,tr);int m=(tl+tr)/2;
+        update(l,r,val,2*v,tl,m);update(l,r,val,2*v+1,m+1,tr);
+        tree[v]=tree[2*v]+tree[2*v+1];}
+    ll query(int l,int r,int v=1,int tl=0,int tr=-1){
+        if(tr&lt;0)tr=n-1;if(l>tr||r&lt;tl)return 0;
+        if(l&lt;=tl&&tr&lt;=r)return tree[v];
+        push(v,tl,tr);int m=(tl+tr)/2;
+        return query(l,r,2*v,tl,m)+query(l,r,2*v+1,m+1,tr);}
+    void pointSet(int pos,ll val,int v=1,int tl=0,int tr=-1){
+        if(tr&lt;0)tr=n-1;if(tl==tr){tree[v]=val;return;}
+        push(v,tl,tr);int m=(tl+tr)/2;
+        if(pos&lt;=m)pointSet(pos,val,2*v,tl,m);
+        else pointSet(pos,val,2*v+1,m+1,tr);
+        tree[v]=tree[2*v]+tree[2*v+1];}
+};</pre>
+
+<h3>Segment Tree (Max Subarray Node)</h3>
+<pre>struct MxNode{ll sum,pref,suff,ans;
+    MxNode():sum(0),pref(-1e18),suff(-1e18),ans(-1e18){}};
+MxNode combineMx(MxNode l,MxNode r){MxNode res;
+    res.sum=l.sum+r.sum;
+    res.pref=max(l.pref,l.sum+r.pref);
+    res.suff=max(r.suff,r.sum+l.suff);
+    res.ans=max({l.ans,r.ans,l.suff+r.pref}); return res;}</pre>
+
+<h3>Fenwick Tree (BIT) — Sum &amp; 2D</h3>
+<pre>struct BIT{// Sum BIT (0-indexed)
+    int n;vector&lt;ll&gt;bit;BIT(int n):n(n),bit(n+2,0){}
+    void upd(int i,ll v){for(i++;i&lt;=n;i+=i&-i)bit[i]+=v;}
+    ll qry(int i){ll s=0;for(i++;i>0;i-=i&-i)s+=bit[i];return s;}
+    ll qry(int l,int r){return qry(r)-qry(l-1);}};
+struct BIT2D{int n,m;vector&lt;vector&lt;ll&gt;&gt;b;
+    BIT2D(int n,int m):n(n),m(m),b(n+1,vector&lt;ll&gt;(m+1,0)){}
+    void upd(int x,int y,ll v){for(int i=x;i&lt;=n;i+=i&-i)for(int j=y;j&lt;=m;j+=j&-j)b[i][j]+=v;}
+    ll qry(int x,int y){ll s=0;for(int i=x;i>0;i-=i&-i)for(int j=y;j>0;j-=j&-j)s+=b[i][j];return s;}
+    ll qry(int r1,int c1,int r2,int c2){return qry(r2,c2)-qry(r1-1,c2)-qry(r2,c1-1)+qry(r1-1,c1-1);}
+};</pre>
+
+<h3>Sparse Table (RMQ O(1))</h3>
+<pre>struct SparseTable{
+    vector&lt;vector&lt;int&gt;&gt;st;vector&lt;int&gt;lg;
+    void build(vector&lt;int&gt;&a){int n=a.size(),k=__lg(n)+1;
+        st.assign(k,vector&lt;int&gt;(n));lg.resize(n+1);lg[1]=0;
+        for(int i=2;i&lt;=n;i++)lg[i]=lg[i/2]+1; st[0]=a;
+        for(int j=1;j&lt;k;j++)for(int i=0;i+(1&lt;&lt;j)&lt;=n;i++)
+            st[j][i]=min(st[j-1][i],st[j-1][i+(1&lt;&lt;(j-1))]);}
+    int qry(int l,int r){int k=lg[r-l+1];// 0-indexed inclusive
+        return min(st[k][l],st[k][r-(1&lt;&lt;k)+1]);}
+};</pre>
+
+<h3>DSU with min/max/count tracking</h3>
+<pre>struct DSU{
+    vector&lt;int&gt;par,sz,minE,maxE;vector&lt;ll&gt;cntE;
+    DSU(int n):par(n),sz(n,1),minE(n),maxE(n),cntE(n,1){
+        iota(all(par),0);iota(all(minE),0);iota(all(maxE),0);}
+    int find(int x){return par[x]==x?x:par[x]=find(par[x]);}
+    bool unite(int a,int b){a=find(a);b=find(b);if(a==b)return false;
+        if(sz[a]&lt;sz[b])swap(a,b);par[b]=a;sz[a]+=sz[b];cntE[a]+=cntE[b];
+        minE[a]=min(minE[a],minE[b]);maxE[a]=max(maxE[a],maxE[b]);return true;}
+    bool same(int a,int b){return find(a)==find(b);}
+    int size(int a){return sz[find(a)];}
+    int getMin(int a){return minE[find(a)];}
+    int getMax(int a){return maxE[find(a)];}
+    ll getCount(int a){return cntE[find(a)];}
+};</pre>
+
+<h3>Trie (character, lowercase)</h3>
+<pre>struct Trie{
+    struct Node{int ch[26]={},cnt=0,end=0;};
+    vector&lt;Node&gt;t;Trie(){t.emplace_back();}
+    void insert(const string&s){int v=0;
+        for(char c:s){int i=c-'a';
+            if(!t[v].ch[i]){t[v].ch[i]=t.size();t.emplace_back();}
+            v=t[v].ch[i];t[v].cnt++;}t[v].end++;}
+    bool search(const string&s){int v=0;
+        for(char c:s){v=t[v].ch[c-'a'];if(!v)return false;}
+        return t[v].end>0;}
+    bool startsWith(const string&p){int v=0;
+        for(char c:p){v=t[v].ch[c-'a'];if(!v)return false;}return true;}
+    int countPrefix(const string&p){int v=0;
+        for(char c:p){v=t[v].ch[c-'a'];if(!v)return 0;}return t[v].cnt;}
+    // Delete word: set end-- and clean up dead nodes
+    void printAll(int v=0,string cur=""){
+        if(t[v].end)cout&lt;&lt;cur&lt;&lt;'\n';
+        for(int i=0;i&lt;26;i++)if(t[v].ch[i])
+            printAll(t[v].ch[i],cur+(char)('a'+i));}
+};</pre>
+
+<h3>Trie (Bitwise XOR max)</h3>
+<pre>const int BT=30;
+struct BitTrie{
+    struct Node{int ch[2]={},cnt=0;};vector&lt;Node&gt;t;
+    BitTrie(){t.emplace_back();}
+    void insert(int x){int v=0;
+        for(int i=BT;i>=0;i--){int b=(x>>i)&1;
+            if(!t[v].ch[b]){t[v].ch[b]=t.size();t.emplace_back();}
+            v=t[v].ch[b];t[v].cnt++;}}
+    void remove(int x){int v=0;
+        for(int i=BT;i>=0;i--){v=t[v].ch[(x>>i)&1];t[v].cnt--;}}
+    int maxXor(int x){int v=0,res=0;
+        for(int i=BT;i>=0;i--){int b=(x>>i)&1,w=b^1;
+            if(t[v].ch[w]&&t[t[v].ch[w]].cnt){res|=(1&lt;&lt;i);v=t[v].ch[w];}
+            else v=t[v].ch[b];}return res;}
+};</pre>
+
+<h3>Order Statistics Tree &amp; GP Hash</h3>
+<pre>#include &lt;ext/pb_ds/assoc_container.hpp&gt;
+#include &lt;ext/pb_ds/tree_policy.hpp&gt;
+using namespace __gnu_pbds;
+template&lt;typename T&gt;
+using OST=tree&lt;T,null_type,less&lt;T&gt;,rb_tree_tag,tree_order_statistics_node_update&gt;;
+// OST&lt;int&gt; st; st.insert(x);
+// *(st.find_by_order(k)) → k-th smallest (0-indexed)
+// st.order_of_key(x)     → # elements strictly &lt; x
+// Duplicates: use pair&lt;int,int&gt; with unique second
+template&lt;typename P,typename Q&gt;using GPHash=gp_hash_table&lt;P,Q&gt;;
+// GPHash&lt;int,int&gt; mp; — faster than unordered_map
+// Also: unordered_map&lt;int,int&gt; mp; mp.reserve(1&lt;&lt;18); mp.max_load_factor(0.25);</pre>
+
+<h3>Merge Sort Tree</h3>
+<pre>struct MSTree{int n;vector&lt;vector&lt;int&gt;&gt;t;
+    MSTree(vector&lt;int&gt;&a):n(a.size()),t(4*n){build(a,1,0,n-1);}
+    void build(vector&lt;int&gt;&a,int v,int tl,int tr){
+        if(tl==tr){t[v]={a[tl]};return;}int m=(tl+tr)/2;
+        build(a,2*v,tl,m);build(a,2*v+1,m+1,tr);
+        merge(all(t[2*v]),all(t[2*v+1]),back_inserter(t[v]));}
+    // count elements &lt;= k in a[l..r] (0-indexed):
+    int qry(int l,int r,int k,int v=1,int tl=0,int tr=-1){
+        if(tr&lt;0)tr=n-1;if(l>tr||r&lt;tl)return 0;
+        if(l&lt;=tl&&tr&lt;=r)return upper_bound(all(t[v]),k)-t[v].begin();
+        int m=(tl+tr)/2;
+        return qry(l,r,k,2*v,tl,m)+qry(l,r,k,2*v+1,m+1,tr);}
+};</pre>
+
+<h3>Persistent Segment Tree</h3>
+<pre>// Persistent Segment Tree: every update makes a new version (O(log n) new nodes)
+// Node 0 = null (Lc=Rc=Sm=0). Size PN >= n*2 + q*(ceil(log2 n)+1)
+const int PN=200005*22;
+int Lc[PN],Rc[PN],ptot=0; ll Sm[PN]; int root[200005];
+int pbuild(int l,int r,vector&lt;ll>&amp;a){int v=++ptot;
+    if(l==r){Sm[v]=a[l];return v;}
+    int m=(l+r)/2;Lc[v]=pbuild(l,m,a);Rc[v]=pbuild(m+1,r,a);
+    Sm[v]=Sm[Lc[v]]+Sm[Rc[v]];return v;}
+int pupd(int p,int l,int r,int pos,ll val){// point add -> returns new root
+    int v=++ptot;Lc[v]=Lc[p];Rc[v]=Rc[p];Sm[v]=Sm[p]+val;
+    if(l==r)return v;
+    int m=(l+r)/2;
+    if(pos&lt;=m)Lc[v]=pupd(Lc[p],l,m,pos,val);
+    else Rc[v]=pupd(Rc[p],m+1,r,pos,val);
+    return v;}
+ll pqry(int v,int l,int r,int ql,int qr){// sum [ql,qr] in version v
+    if(!v||ql>r||qr&lt;l)return 0;
+    if(ql&lt;=l&amp;&amp;r&lt;=qr)return Sm[v];
+    int m=(l+r)/2;return pqry(Lc[v],l,m,ql,qr)+pqry(Rc[v],m+1,r,ql,qr);}
+// Usage: root[0]=pbuild(0,n-1,a) (or root[0]=0 for all-zero); 
+//   root[i]=pupd(root[i-1],0,n-1,pos,val)  -> keep every version, query any old one
+// k-th smallest in a[L..R] (values compressed to 1..M, 1-indexed positions):
+//   root[0]=0; root[i]=pupd(root[i-1],1,M,a[i],1);  ans=kth(root[L-1],root[R],1,M,k)
+int kth(int u,int v,int l,int r,int k){// u=root[L-1], v=root[R]
+    if(l==r)return l;
+    int m=(l+r)/2,c=Sm[Lc[v]]-Sm[Lc[u]];
+    return c>=k?kth(Lc[u],Lc[v],l,m,k):kth(Rc[u],Rc[v],m+1,r,k-c);}</pre>
+
+<h3>MO's Algorithm (offline range queries)</h3>
+<pre>struct Query{int l,r,idx;};
+int block_sz;
+void mo_sort(vector&lt;Query&gt;&q){
+    sort(all(q),[](auto&a,auto&b){
+        int ba=a.l/block_sz,bb=b.l/block_sz;
+        if(ba!=bb)return ba&lt;bb;
+        return(ba&1)?a.r>b.r:a.r&lt;b.r;});} // odd-even trick
+// block_sz=max(1,(int)sqrt(n));
+// int curL=0,curR=-1,cnt=0; freq[MAXV]={};
+// add(pos): if(++freq[a[pos]]==1)cnt++;
+// rem(pos): if(--freq[a[pos]]==0)cnt--;
+// Expand/shrink [curL,curR] for each query in sorted order</pre>
+
+<h3>MO with Updates (3-pointer)</h3>
+<pre>const int BS=2720; // ~(2n²)^(1/3) for n=1e5
+struct Q3{int l,r,t,id;
+    bool operator&lt;(const Q3&x)const{
+        if(l/BS!=x.l/BS)return l/BS&lt;x.l/BS;
+        if(r/BS!=x.r/BS)return(l/BS&1)?r/BS>x.r/BS:r/BS&lt;x.r/BS;
+        return(r/BS&1)?t>x.t:t&lt;x.t;}};
+struct Upd{int pos,oldv,newv;};
+// apply(++T,L,R) / undo(T--,L,R): if in [L,R] rem old, add new, else just swap arr</pre>
+
+<h3>Block Cut Tree</h3>
+<pre>const int BCTMX=2e5+5;
+vector&lt;int> gBC[BCTMX],bct[2*BCTMX]; // block nodes get ids n+1,n+2,...
+int discBC[BCTMX],lowBC[BCTMX],clkBC=0,bct_n; stack&lt;int> stkBC;
+void dfsBCT(int u){
+    discBC[u]=lowBC[u]=++clkBC;stkBC.push(u);
+    for(int v:gBC[u]){
+        if(!discBC[v]){dfsBCT(v);lowBC[u]=min(lowBC[u],lowBC[v]);
+            if(lowBC[v]>=discBC[u]){// u cuts v's subtree off -> new block
+                int b=++bct_n;bct[u].pb(b);bct[b].pb(u);
+                for(int x=-1;x!=v;){x=stkBC.top();stkBC.pop();bct[b].pb(x);bct[x].pb(b);}}}
+        else lowBC[u]=min(lowBC[u],discBC[v]);}}
+void buildBCT(int n){bct_n=n;for(int i=1;i&lt;=n;i++)if(!discBC[i])dfsBCT(i);}
+// Nodes 1..n = vertices, n+1..bct_n = blocks (biconnected comps)
+// u is an articulation point iff deg_bct(u)>=2; isolated vertex gets no block</pre>
+
+<!-- ═════════════════ 4 STRINGS ═════════════════ -->
+<h2 id="sec-4">4 — String Algorithms</h2>
+<h3>KMP — O(n+m)</h3>
+<pre>vector&lt;int&gt; kmpFail(const string&p){
+    int m=p.size();vector&lt;int&gt;f(m,0);
+    for(int i=1,j=0;i&lt;m;i++){
+        while(j>0&&p[i]!=p[j])j=f[j-1];
+        if(p[i]==p[j])j++;f[i]=j;}return f;}
+vector&lt;int&gt; kmpSearch(const string&text,const string&pat){
+    auto f=kmpFail(pat);int m=pat.size();vector&lt;int&gt;res;
+    for(int i=0,j=0;i&lt;(int)text.size();i++){
+        while(j>0&&text[i]!=pat[j])j=f[j-1];
+        if(text[i]==pat[j])j++;
+        if(j==m){res.push_back(i-m+1);j=f[j-1];}}
+    return res;}
+// Period of s: len-f[len-1] (divides len)</pre>
+
+<h3>String Hashing (Double)</h3>
+<pre>const ll H1=131,H2=137,M1=1e9+7,M2=1e9+9;
+struct Hasher{
+    int n;string s;vector&lt;pll&gt;h,pw;
+    Hasher(const string&s):n(s.size()),s(s),h(n+1),pw(n+1){
+        pw[0]={1,1};for(int i=1;i&lt;=n;i++)
+            pw[i]={pw[i-1].fi*H1%M1,pw[i-1].se*H2%M2};
+        h[0]={0,0};for(int i=0;i&lt;n;i++)
+            h[i+1]={(h[i].fi*H1+s[i])%M1,(h[i].se*H2+s[i])%M2};}
+    pll get(int l,int r){++r;// 0-indexed [l,r]
+        return{(h[r].fi-h[l].fi*pw[r-l].fi%M1+M1*2)%M1,
+               (h[r].se-h[l].se*pw[r-l].se%M2+M2*2)%M2};}
+    int lcp(int i1,int i2,int n1,int n2){// LCP of s[i1..] and s[i2..]
+        int lo=0,hi=min(n1,n2),ans=0;
+        while(lo&lt;=hi){int m=(lo+hi)/2;
+            if(get(i1,i1+m-1)==get(i2,i2+m-1)){ans=m;lo=m+1;}else hi=m-1;}
+        return ans;}
+};</pre>
+
+<h3>Suffix Array — O(n log n) + LCP (Kasai)</h3>
+<pre>struct SuffixArray{
+    int n;vector&lt;int&gt;sa,rank_,lcp;
+    SuffixArray(const string&s):n(s.size()),sa(n),rank_(n),lcp(n){
+        iota(all(sa),0);for(int i=0;i&lt;n;i++)rank_[i]=s[i];
+        for(int k=1;k&lt;n;k&lt;&lt;=1){
+            auto cmp=[&](int a,int b){
+                if(rank_[a]!=rank_[b])return rank_[a]&lt;rank_[b];
+                int ra=a+k&lt;n?rank_[a+k]:-1,rb=b+k&lt;n?rank_[b+k]:-1;return ra&lt;rb;};
+            sort(all(sa),cmp);vector&lt;int&gt;tmp(n);tmp[sa[0]]=0;
+            for(int i=1;i&lt;n;i++)tmp[sa[i]]=tmp[sa[i-1]]+(cmp(sa[i-1],sa[i])?1:0);
+            rank_=tmp;if(rank_[sa[n-1]]==n-1)break;}
+        vector&lt;int&gt;inv(n);for(int i=0;i&lt;n;i++)inv[sa[i]]=i;
+        for(int i=0,h=0;i&lt;n;i++){
+            if(inv[i]>0){int j=sa[inv[i]-1];
+                while(i+h&lt;n&&j+h&lt;n&&s[i+h]==s[j+h])h++;
+                lcp[inv[i]]=h;if(h)h--;}}
+    }
+};</pre>
+
+<h3>Manacher's Algorithm</h3>
+<pre>// p[i]=radius in transformed "#a#b#" string
+vector&lt;int&gt; manacher(const string&s){
+    string t="#";for(char c:s){t+=c;t+='#';}
+    int n=t.size();vector&lt;int&gt;p(n,0);
+    for(int i=0,l=0,r=0;i&lt;n;i++){
+        if(i&lt;r)p[i]=min(r-i,p[l+r-i]);
+        while(i-p[i]-1>=0&&i+p[i]+1&lt;n&&t[i-p[i]-1]==t[i+p[i]+1])p[i]++;
+        if(i+p[i]>r){l=i-p[i];r=i+p[i];}}return p;
+    // p[2*i+1]=odd palindrome radius at s[i]
+    // p[2*i+2]=even palindrome radius between s[i],s[i+1]
+    // max palindrome length = *max_element(all(p))
+}</pre>
+
+<h3>Aho-Corasick (Multi-String Match)</h3>
+<pre>struct AhoCorasick{
+    struct Node{int nxt[26]={},link=0,out_link=0,words=0;};
+    vector&lt;Node&gt;t; AhoCorasick(){t.emplace_back();}
+    void insert(const string&s){int v=0;
+        for(char c:s){int i=c-'a';
+            if(!t[v].nxt[i]){t[v].nxt[i]=t.size();t.emplace_back();}
+            v=t[v].nxt[i];}t[v].words++;}
+    void build(){queue&lt;int&gt;q;
+        for(int i=0;i&lt;26;i++)if(t[0].nxt[i])q.push(t[0].nxt[i]);
+        while(!q.empty()){int u=q.front();q.pop();
+            t[u].out_link=t[t[u].link].words?t[u].link:t[t[u].link].out_link;
+            for(int i=0;i&lt;26;i++){
+                if(t[u].nxt[i]){t[t[u].nxt[i]].link=t[t[u].link].nxt[i];q.push(t[u].nxt[i]);}
+                else t[u].nxt[i]=t[t[u].link].nxt[i];}}}
+    // Traverse string s: int u=0; for(char c:s){ u=t[u].nxt[c-'a']; 
+    //   int curr=u; while(curr) { ans+=t[curr].words; curr=t[curr].out_link; } }
+};</pre>
+
+    <h3>Suffix Automaton (SAM)</h3>
+    <pre>struct SAM {
+    struct State { int len=0, link=0, nxt[26]={0}; ll cnt=0; };
+    vector&lt;State&gt; st; int sz=2, last=1;
+    SAM(int n) { st.resize(2*n+2); }
+    
+    void add(char ch) {
+        int c=ch-'a', cur=sz++, p=last, q, cl;
+        st[cur].len=st[last].len+1; st[cur].cnt=1;
+        for(; p &amp;&amp; !st[p].nxt[c]; p=st[p].link) st[p].nxt[c]=cur;
+        if(!p) st[cur].link=1;
+        else if(st[p].len+1 == st[q=st[p].nxt[c]].len) st[cur].link=q;
+        else {
+            st[cl=sz++] = st[q]; st[cl].len=st[p].len+1; st[cl].cnt=0;
+            for(; p &amp;&amp; st[p].nxt[c]==q; p=st[p].link) st[p].nxt[c]=cl;
+            st[q].link = st[cur].link = cl;
+        }
+        last=cur;
+    }
+
+    void build() {
+        vector&lt;int&gt; o(sz-2); iota(all(o), 2);
+        sort(all(o), [&amp;](int a, int b){ return st[a].len&lt;st[b].len; });
+        for(int i=sz-3; i&gt;=0; i--) st[st[o[i]].link].cnt += st[o[i]].cnt;
+    }
+
+    // --- Walk string in main ---
+    // int u=1; for(char c: s) if(!(u=sam.st[u].nxt[c-'a'])) break;
+    // ll occ = u ? sam.st[u].cnt : 0; // Requires build() first
+
+    // --- Distinct substrings ---
+    // ll total=0; for(int i=2;i&lt;sz;i++) total += st[i].len - st[st[i].link].len;
+};</pre>
+
+<h3>Expression Evaluation (infix: + - * / ^, unary, parens)</h3>
+<pre>bool is_delim(char c){return c==' ';}
+bool is_op(char c){return c=='+'||c=='-'||c=='*'||c=='/'||c=='^';}
+bool is_unary(char c){return c=='+'||c=='-';}
+int priority(char op){
+    if(op&lt;0)return 3;if(op=='^')return 4;
+    if(op=='*'||op=='/')return 2;if(op=='+'||op=='-')return 1;return -1;}
+void procEval(stack&lt;int&gt;&st,char op){
+    if(op&lt;0){int l=st.top();st.pop();st.push(op==-'-'?-l:l);return;}
+    int r=st.top();st.pop(),l=st.top();st.pop();
+    if(op=='+')st.push(l+r);else if(op=='-')st.push(l-r);
+    else if(op=='*')st.push(l*r);else if(op=='/')st.push(l/r);
+    else{int p=1;while(r-->0)p*=l;st.push(p);}}// '^' evaluated left-assoc
+int evaluate(string&s){
+    stack&lt;int&gt;st;stack&lt;char&gt;op;bool unary=true;
+    for(int i=0;i&lt;(int)s.size();i++){
+        if(is_delim(s[i]))continue;
+        if(s[i]=='('){op.push('(');unary=true;}
+        else if(s[i]==')'){while(op.top()!='('){procEval(st,op.top());op.pop();}
+            op.pop();unary=false;}
+        else if(is_op(s[i])){char c=s[i];if(unary&&is_unary(c))c=-c;
+            while(!op.empty()&&((c>=0&&priority(op.top())>=priority(c))||
+                (c&lt;0&&priority(op.top())>priority(c))))
+                {procEval(st,op.top());op.pop();}op.push(c);unary=true;}
+        else{int num=0;while(i&lt;(int)s.size()&&isdigit(s[i]))num=num*10+s[i++]-'0';
+            --i;st.push(num);unary=false;}}
+    while(!op.empty()){procEval(st,op.top());op.pop();}return st.top();}</pre>
+
+<!-- ═════════════════ 5 DP ═════════════════ -->
+<h2 id="sec-5">5 — Dynamic Programming</h2>
+<h3>LCS — O(nm) with variants</h3>
+<pre>// Basic LCS length:
+int lcs(const string&s,const string&t){
+    int n=s.size(),m=t.size();
+    vector&lt;vector&lt;int&gt;&gt;dp(n+1,vector&lt;int&gt;(m+1,0));
+    for(int i=1;i&lt;=n;i++)for(int j=1;j&lt;=m;j++){
+        if(s[i-1]==t[j-1])dp[i][j]=dp[i-1][j-1]+1;
+        else dp[i][j]=max(dp[i-1][j],dp[i][j-1]);}
+    return dp[n][m];}
+// Any LCS string (backtrack dp):
+// i=n,j=m; while(i>0&&j>0): if s[i-1]==t[j-1]: add s[i-1],i--,j--
+//   else if dp[i][j-1]>dp[i-1][j]: j-- else i--; reverse result
+// Lexicographically smallest LCS: track dpp[i][j]=string directly
+//   if equal: dpp=dpp[i-1][j-1]+s[i-1]
+//   else if dp[l]&lt;dp[r]: take larger dp; if equal: min of both strings
+// Count distinct LCS: cnt[i][j]:
+//   if equal: cnt=cnt[i-1][j-1]; if one side larger: take that cnt
+//   if equal length: cnt=cnt[i-1][j]+cnt[i][j-1]; if dp==dp[i-1][j-1]: cnt-=cnt[i-1][j-1]
+// Uses: LPS=LCS(s,rev(s)); MinInsert=n-LPS; MinDel+Ins=n+m-2*LCS</pre>
+
+<h3>LIS — O(n log n) + full path</h3>
+<pre>int lis_len(vector&lt;int&gt;&a){// strictly increasing
+    vector&lt;int&gt;dp;for(int x:a){
+        auto it=lower_bound(all(dp),x);
+        if(it==dp.end())dp.push_back(x);else *it=x;}
+    return dp.size();}
+// Non-decreasing: lower_bound → upper_bound
+// Full path reconstruction:
+vector&lt;int&gt; lisPath(vector&lt;int&gt;&a){
+    int n=a.size();vector&lt;int&gt;dp,pos(n),par(n,-1),tidx;
+    for(int i=0;i&lt;n;i++){auto it=lower_bound(all(dp),a[i]);
+        pos[i]=it-dp.begin();
+        if(it==dp.end()){dp.push_back(a[i]);tidx.push_back(i);}
+        else{*it=a[i];tidx[pos[i]]=i;}
+        if(pos[i]>0)par[i]=tidx[pos[i]-1];}
+    vector&lt;int&gt;res;for(int i=tidx.back();i!=-1;i=par[i])res.push_back(a[i]);
+    reverse(all(res));return res;}
+// nlogn with O(n) space for parent tracking using additional array</pre>
+
+<h3>MCM — O(n³)</h3>
+<pre>// dims[i]=row i, dims[i+1]=col i; n matrices
+int mcm(vector&lt;int&gt;&d){
+    int n=d.size()-1;
+    vector&lt;vector&lt;int&gt;&gt;dp(n+1,vector&lt;int&gt;(n+1,0));
+    for(int len=2;len&lt;=n;len++)
+        for(int i=1;i+len-1&lt;=n;i++){int j=i+len-1;dp[i][j]=INT_MAX;
+            for(int k=i;k&lt;j;k++)
+                dp[i][j]=min(dp[i][j],dp[i][k]+dp[k+1][j]+d[i-1]*d[k]*d[j]);}
+    return dp[1][n];}
+// Print order: recursive using mark[i][j]=opt k</pre>
+
+<h3>Knapsack</h3>
+<pre>// 0/1 Knapsack O(nW):
+ll kp01(int W,vi&w,vi&v){int n=w.size();vl dp(W+1,0);
+    for(int i=0;i&lt;n;i++)for(int j=W;j>=w[i];j--)
+        dp[j]=max(dp[j],dp[j-w[i]]+v[i]);return dp[W];}
+// Unbounded (inner loop fwd):
+ll kpUB(int W,vi&w,vi&v){int n=w.size();vl dp(W+1,0);
+    for(int i=0;i&lt;n;i++)for(int j=w[i];j&lt;=W;j++)
+        dp[j]=max(dp[j],dp[j-w[i]]+v[i]);return dp[W];}</pre>
+
+<h3>Digit DP Template</h3>
+<pre>string num;map&lt;tuple&lt;int,bool,bool&gt;,ll&gt;memo;
+ll digitDP(int pos,bool tight,bool lead){
+    if(pos==(int)num.size())return 1;
+    auto key=make_tuple(pos,tight,lead);
+    auto it=memo.find(key);if(it!=memo.end())return it->second;
+    int lim=tight?num[pos]-'0':9;ll res=0;
+    for(int d=0;d&lt;=lim;d++){bool nl=lead&&d==0;
+        // add digit constraints here
+        res+=digitDP(pos+1,tight&&d==lim,nl);}
+    return memo[key]=res;}
+// num=to_string(R);memo.clear();digitDP(0,true,true);</pre>
+
+<h3>Divide &amp; Conquer DP Optimization</h3>
+<pre>// O(n²)→O(n log n): requires opt(i,j)≤opt(i,j+1)
+vector&lt;ll&gt;dpPrev,dpCur;
+auto COST=[](int l,int r)->ll{return 0;}; // define
+void dc_opt(int lo,int hi,int optLo,int optHi){
+    if(lo>hi)return;int mid=(lo+hi)/2,opt=optLo;
+    dpCur[mid]=LLONG_MAX;
+    for(int k=optLo;k&lt;=min(mid,optHi);k++){
+        ll val=dpPrev[k]+COST(k+1,mid);
+        if(val&lt;dpCur[mid]){dpCur[mid]=val;opt=k;}}
+    dc_opt(lo,mid-1,optLo,opt);dc_opt(mid+1,hi,opt,optHi);}</pre>
+
+<h3>Convex Hull Trick (min)</h3>
+<pre>// Insert lines y=mx+b in non-increasing slope order
+struct CHT{
+    struct Line{ll m,b;ll eval(ll x){return m*x+b;}};deque&lt;Line&gt;hull;
+    bool bad(Line l1,Line l2,Line l3){
+        return(__int128)(l3.b-l1.b)*(l1.m-l2.m)&lt;=(__int128)(l2.b-l1.b)*(l1.m-l3.m);}
+    void add(ll m,ll b){Line l={m,b};
+        while(hull.size()>=2&&bad(hull[hull.size()-2],hull.back(),l))hull.pop_back();
+        hull.push_back(l);}
+    ll qryMono(ll x){// x non-decreasing
+        while(hull.size()>1&&hull[0].eval(x)>=hull[1].eval(x))hull.pop_front();
+        return hull[0].eval(x);}
+    ll qryBS(ll x){// arbitrary x, binary search
+        int lo=0,hi=hull.size()-1;
+        while(lo&lt;hi){int m=(lo+hi)/2;
+            if(hull[m].eval(x)>hull[m+1].eval(x))lo=m+1;else hi=m;}
+        return hull[lo].eval(x);}
+};</pre>
+
+<h3>SOS DP (Sum over Subsets/Supersets)</h3>
+<pre>// dp[mask]=sum of freq[sub] for all sub⊆mask  O(BITS·2^BITS)
+void sos_down(vector&lt;int&gt;&dp,int BITS){
+    for(int b=0;b&lt;BITS;b++)for(int m=0;m&lt;(1&lt;&lt;BITS);m++)
+        if(m>>b&1)dp[m]+=dp[m^(1&lt;&lt;b)];}
+// Undo (zeta inverse / Mobius):
+void sos_down_inv(vector&lt;int&gt;&dp,int BITS){
+    for(int b=0;b&lt;BITS;b++)for(int m=0;m&lt;(1&lt;&lt;BITS);m++)
+        if(m>>b&1)dp[m]-=dp[m^(1&lt;&lt;b)];}
+// Sum over supersets:
+void sos_up(vector&lt;int&gt;&dp,int BITS){
+    for(int b=0;b&lt;BITS;b++)for(int m=(1&lt;&lt;BITS)-1;m>=0;m--)
+        if(m>>b&1)dp[m^(1&lt;&lt;b)]+=dp[m];}
+// Iterate subsets of mask (3^BITS total): see Bit Tricks (section 9)</pre>
+
+<h3>Maximum Submatrix</h3>
+<pre>int maxSubmat(vector&lt;vector&lt;int&gt;&gt;&a){
+    int n=a.size(),m=a[0].size(),ans=INT_MIN;
+    for(int top=0;top&lt;n;top++){vector&lt;int&gt;col(m,0);
+        for(int bot=top;bot&lt;n;bot++){
+            for(int j=0;j&lt;m;j++)col[j]+=a[bot][j];
+            int cur=col[0],best=col[0];
+            for(int j=1;j&lt;m;j++){cur=max(col[j],cur+col[j]);best=max(best,cur);}
+            ans=max(ans,best);}}return ans;}</pre>
+
+<h3>Bitset Subarray Sums</h3>
+<pre>bitset&lt;100001&gt;bs;bs[0]=1;
+for(int x:a)bs|=(bs&lt;&lt;x);
+// bs[k]==1 → sum k is achievable; count-1 (exclude 0)</pre>
+
+<!-- ═════════════════ 6 GRAPH ═════════════════ -->
+<h2 id="sec-6">6 — Graph Theory</h2>
+<h3>Dijkstra — O((V+E) log V)</h3>
+<pre>vector&lt;ll&gt; dijkstra(int src,vector&lt;vector&lt;pii&gt;&gt;&g){
+    int n=g.size();vector&lt;ll&gt;dist(n,LINF);
+    priority_queue&lt;pll,vector&lt;pll&gt;,greater&lt;&gt;&gt;pq;
+    dist[src]=0;pq.push({0,src});
+    while(!pq.empty()){auto[d,u]=pq.top();pq.pop();
+        if(d>dist[u])continue;
+        for(auto[v,w]:g[u])if(dist[u]+w&lt;dist[v]){
+            dist[v]=dist[u]+w;pq.push({dist[v],v});}}
+    return dist;}</pre>
+
+<h3>Bellman-Ford — O(VE)</h3>
+<pre>struct Edge{int u,v,w;};
+vector&lt;ll&gt; bellman(int n,int src,vector&lt;Edge&gt;&edges){
+    vector&lt;ll&gt;dist(n,LINF);dist[src]=0;
+    for(int i=0;i&lt;n-1;i++)
+        for(auto&[u,v,w]:edges)
+            if(dist[u]!=LINF)dist[v]=min(dist[v],dist[u]+w);
+    for(auto&[u,v,w]:edges)// negative cycle propagation:
+        if(dist[u]!=LINF&&dist[u]+w&lt;dist[v])dist[v]=-LINF;
+    return dist;}</pre>
+
+<h3>Floyd-Warshall — O(n³)</h3>
+<pre>void floyd(vector&lt;vector&lt;ll&gt;&gt;&d){int n=d.size();
+    for(int k=0;k&lt;n;k++)for(int i=0;i&lt;n;i++)for(int j=0;j&lt;n;j++)
+        if(d[i][k]!=LINF&&d[k][j]!=LINF)d[i][j]=min(d[i][j],d[i][k]+d[k][j]);
+    // Negative cycle: d[i][i]&lt;0 for some i}</pre>
+
+<h3>Topological Sort (Kahn's BFS)</h3>
+<pre>vector&lt;int&gt; topoSort(int n,vector&lt;vi&gt;&g){
+    vi ind(n,0),res;for(int u=0;u&lt;n;u++)for(int v:g[u])ind[v]++;
+    queue&lt;int&gt;q;for(int i=0;i&lt;n;i++)if(!ind[i])q.push(i);
+    while(!q.empty()){int u=q.front();q.pop();res.push_back(u);
+        for(int v:g[u])if(!--ind[v])q.push(v);}
+    if((int)res.size()!=n)return{}; // cycle exists
+    return res;}</pre>
+
+<h3>Kruskal MST</h3>
+<pre>ll kruskal(int n,vector&lt;tuple&lt;ll,int,int&gt;&gt;&edges){
+    sort(all(edges));DSU dsu(n);ll cost=0;
+    for(auto&[w,u,v]:edges)if(dsu.unite(u,v))cost+=w;
+    return cost;}</pre>
+
+<h3>SCC — Kosaraju</h3>
+<pre>void scc(int n,vector&lt;vi&gt;&g,vector&lt;vi&gt;&rg,vector&lt;int&gt;&comp){
+    vector&lt;bool&gt;vis(n,false);vi order;comp.assign(n,-1);
+    function&lt;void(int)&gt;dfs1=[&](int u){vis[u]=true;
+        for(int v:g[u])if(!vis[v])dfs1(v);order.push_back(u);};
+    for(int i=0;i&lt;n;i++)if(!vis[i])dfs1(i);
+    fill(all(vis),false);int id=0;
+    function&lt;void(int,int)&gt;dfs2=[&](int u,int c){
+        vis[u]=true;comp[u]=c;for(int v:rg[u])if(!vis[v])dfs2(v,c);};
+    for(int i=n-1;i>=0;i--)if(!vis[order[i]])dfs2(order[i],id++);
+    // comp[u]=SCC id; build condensation DAG on SCC ids
+}</pre>
+
+<h3>Articulation Points &amp; Bridges</h3>
+<pre>vi gAP[200005];int discAP[200005],lowAP[200005],clkAP;
+bool isAP[200005];vector&lt;pii&gt;bridges;
+void dfsAP(int u,int p){discAP[u]=lowAP[u]=++clkAP;int ch=0;
+    for(int v:gAP[u]){if(v==p)continue;
+        if(!discAP[v]){ch++;dfsAP(v,u);lowAP[u]=min(lowAP[u],lowAP[v]);
+            if((p==-1&&ch>1)||(p!=-1&&lowAP[v]>=discAP[u]))isAP[u]=true;
+            if(lowAP[v]>discAP[u])bridges.push_back({u,v});}
+        else lowAP[u]=min(lowAP[u],discAP[v]);}}
+// Init: clkAP=0; for each i if !discAP[i]: dfsAP(i,-1);</pre>
+
+<h3>LCA (Binary Lifting)</h3>
+<pre>const int LG=18;
+int depLCA[200005],upLCA[200005][LG];vi gLCA[200005];
+void dfsLCA(int u,int p,int d){depLCA[u]=d;upLCA[u][0]=p;
+    for(int j=1;j&lt;LG;j++)upLCA[u][j]=upLCA[upLCA[u][j-1]][j-1];
+    for(int v:gLCA[u])if(v!=p)dfsLCA(v,u,d+1);}
+int lca(int u,int v){
+    if(depLCA[u]&lt;depLCA[v])swap(u,v);int d=depLCA[u]-depLCA[v];
+    for(int j=0;j&lt;LG;j++)if(d>>j&1)u=upLCA[u][j];
+    if(u==v)return u;
+    for(int j=LG-1;j>=0;j--)if(upLCA[u][j]!=upLCA[v][j]){u=upLCA[u][j];v=upLCA[v][j];}
+    return upLCA[u][0];}
+int distTree(int u,int v){return depLCA[u]+depLCA[v]-2*depLCA[lca(u,v)];}
+int kthAnc(int u,int k){for(int j=0;j&lt;LG;j++)if(k>>j&1)u=upLCA[u][j];return u;}</pre>
+
+<h3>Heavy-Light Decomposition</h3>
+<pre>int parHLD[200005],depHLD[200005],szHLD[200005],headHLD[200005],posHLD[200005],THLD=0;
+vi gHLD[200005];
+void dfsHLD1(int u,int p,int d){
+    parHLD[u]=p;depHLD[u]=d;szHLD[u]=1;
+    for(auto&v:gHLD[u]){if(v==p)continue;dfsHLD1(v,u,d+1);szHLD[u]+=szHLD[v];
+        if(szHLD[v]>szHLD[gHLD[u][0]])swap(v,gHLD[u][0]);}
+}
+void dfsHLD2(int u,int h){headHLD[u]=h;posHLD[u]=++THLD;
+    for(int v:gHLD[u]){if(v==parHLD[u])continue;
+        dfsHLD2(v,v==gHLD[u][0]?h:v);}
+}
+// Path query using seg tree on posHLD positions:
+ll pathQuery(int u,int v,SegTree&seg,int n){ll res=0;
+    for(;headHLD[u]!=headHLD[v];v=parHLD[headHLD[v]]){
+        if(depHLD[headHLD[u]]>depHLD[headHLD[v]])swap(u,v);
+        res+=seg.query(posHLD[headHLD[v]],posHLD[v]);}
+    if(depHLD[u]>depHLD[v])swap(u,v);
+    res+=seg.query(posHLD[u],posHLD[v]);return res;}
+// Also: chain_process(a,u,excl): process path from u to ancestor a
+// Init: dfsHLD1(1,0,0); headHLD[1]=1; dfsHLD2(1,1);</pre>
+
+<h3>Centroid Decomposition</h3>
+<pre>int szCD[200005];bool deadCD[200005];int cenparCD[200005];vi gCD[200005];
+void calcsz(int u,int p){szCD[u]=1;for(int v:gCD[u])if(v!=p&&!deadCD[v]){calcsz(v,u);szCD[u]+=szCD[v];}}
+int centroid(int u,int p,int ts){for(int v:gCD[u])if(v!=p&&!deadCD[v]&&szCD[v]*2>ts)return centroid(v,u,ts);return u;}
+void decompose(int u,int p){calcsz(u,p);int c=centroid(u,p,szCD[u]);
+    deadCD[c]=true;cenparCD[c]=p; /* process c here */
+    for(int v:gCD[c])if(!deadCD[v])decompose(v,c);}</pre>
+
+<h3>Eulerian Circuit (Hierholzer)</h3>
+<pre>vi eulerCircuit(int start,vector&lt;vi&gt;&g){
+    int n=g.size();vi ptr(n,0),path;stack&lt;int&gt;stk;stk.push(start);
+    while(!stk.empty()){int u=stk.top();
+        if(ptr[u]&lt;(int)g[u].size())stk.push(g[u][ptr[u]++]);
+        else{path.push_back(u);stk.pop();}}
+    reverse(all(path));return path;
+}</pre>
+
+<h3>Min-Cost Max-Flow</h3>
+<pre>struct MCMF{
+    struct Edge{int to,cap,cost,flow;};
+    int n;vector&lt;Edge&gt;edges;vector&lt;vi&gt;g;
+    vector&lt;ll&gt;dist;vi par,parE;vector&lt;bool&gt;inq;
+    MCMF(int n):n(n),g(n),dist(n),par(n),parE(n),inq(n){}
+    void add(int u,int v,int cap,int cost){
+        g[u].push_back(edges.size());edges.push_back({v,cap,cost,0});
+        g[v].push_back(edges.size());edges.push_back({u,0,-cost,0});}
+    bool spfa(int s,int t){fill(all(dist),LINF);fill(all(inq),false);
+        dist[s]=0;queue&lt;int&gt;q;q.push(s);inq[s]=true;
+        while(!q.empty()){int u=q.front();q.pop();inq[u]=false;
+            for(int id:g[u]){auto&e=edges[id];
+                if(e.cap>e.flow&&dist[u]+e.cost&lt;dist[e.to]){
+                    dist[e.to]=dist[u]+e.cost;par[e.to]=u;parE[e.to]=id;
+                    if(!inq[e.to]){inq[e.to]=true;q.push(e.to);}}}}
+        return dist[t]!=LINF;}
+    pair&lt;int,ll&gt;solve(int s,int t){int flow=0;ll cost=0;
+        while(spfa(s,t)){int f=INT_MAX;
+            for(int v=t;v!=s;v=par[v])f=min(f,edges[parE[v]].cap-edges[parE[v]].flow);
+            for(int v=t;v!=s;v=par[v]){edges[parE[v]].flow+=f;edges[parE[v]^1].flow-=f;}
+            flow+=f;cost+=f*dist[t];}
+        return{flow,cost};}
+};</pre>
+
+<h3>Bipartite Check + Hopcroft-Karp Matching</h3>
+<pre>bool isBipartite(vector&lt;vi&gt;&g){int n=g.size();vi col(n,-1);
+    for(int s=0;s&lt;n;s++){if(col[s]!=-1)continue;
+        queue&lt;int&gt;q;q.push(s);col[s]=0;
+        while(!q.empty()){int u=q.front();q.pop();
+            for(int v:g[u]){if(col[v]==-1){col[v]=col[u]^1;q.push(v);}
+                else if(col[v]==col[u])return false;}}}return true;}
+struct HK{// Hopcroft-Karp max bipartite matching O(E sqrt V)
+    int n,m;vector&lt;vi&gt;g;vi mL,mR,d3;
+    HK(int n,int m):n(n),m(m),g(n),mL(n,-1),mR(m,-1),d3(n){}
+    void add(int u,int v){g[u].push_back(v);}
+    bool bfs(){queue&lt;int&gt;q;fill(all(d3),-1);
+        for(int u=0;u&lt;n;u++)if(mL[u]==-1){d3[u]=0;q.push(u);}
+        bool found=false;
+        while(!q.empty()){int u=q.front();q.pop();
+            for(int v:g[u]){int w=mR[v];if(w==-1)found=true;
+                else if(d3[w]==-1){d3[w]=d3[u]+1;q.push(w);}}}
+        return found;}
+    bool dfs(int u){for(int v:g[u]){int w=mR[v];
+        if(w==-1||(d3[w]==d3[u]+1&&dfs(w))){mL[u]=v;mR[v]=u;return true;}}
+        d3[u]=-1;return false;}
+    int maxMatch(){int res=0;while(bfs())for(int u=0;u&lt;n;u++)if(mL[u]==-1)res+=dfs(u);return res;}
+    // König: min vertex cover = n - max_match (on left side not in matching + right side in matching)
+};</pre>
+
+<h3>K-th Shortest Path</h3>
+<pre>// Count arrivals at dst; K-th arrival = K-th shortest
+vector&lt;ll&gt; kthShortest(int n,vector&lt;vector&lt;pii&gt;&gt;&g,int src,int dst,int K){
+    vector&lt;ll&gt;res;vi cnt(n,0);
+    priority_queue&lt;pll,vector&lt;pll&gt;,greater&lt;&gt;&gt;pq;pq.push({0,src});
+    while(!pq.empty()){auto[d,u]=pq.top();pq.pop();cnt[u]++;
+        if(cnt[u]>K)continue;if(u==dst)res.push_back(d);
+        if(cnt[dst]==K)break;
+        for(auto[v,w]:g[u])if(cnt[v]&lt;K)pq.push({d+w,v});}
+    return res;}</pre>
+
+<h3>Tree Rerooting (DP on all roots)</h3>
+<pre>// Two DFS: first compute subtree dp (dp1), then reroot (dp2)
+vi gRR[200005];vl dp1RR,dp2RR;
+void dfs_down(int u,int p){dp1RR[u]=0;
+    for(int v:gRR[u])if(v!=p){dfs_down(v,u);
+        dp1RR[u]+=dp1RR[v]+1;/* adjust merge logic */}}
+void dfs_up(int u,int p){
+    for(int v:gRR[u])if(v!=p){
+        // dp2RR[v] = contribution from rest of tree through u
+        // dp2RR[v] = dp2RR[u] + (dp1RR[u] - dp1RR[v] - 1) + 1 (example: sum of distances)
+        dp2RR[v]=dp2RR[u]+(dp1RR[u]-dp1RR[v]-1)+1;
+        dfs_up(v,u);}}
+// ans[v] = dp1RR[v] + dp2RR[v]; call dfs_down(root,0) then dfs_up(root,0)</pre>
+
+<!-- ═════════════════ 7 GEOMETRY ═════════════════ -->
+<h2 id="sec-7">7 — Geometry</h2>
+<h3>Point / Vector</h3>
+<pre>using ld=long double;const ld EPS=1e-9;
+struct P{ld x,y;P(ld x=0,ld y=0):x(x),y(y){}
+    P operator+(P b)const{return{x+b.x,y+b.y};}
+    P operator-(P b)const{return{x-b.x,y-b.y};}
+    P operator*(ld t)const{return{x*t,y*t};}
+    P operator/(ld t)const{return{x/t,y/t};}
+    ld dot(P b)const{return x*b.x+y*b.y;}
+    ld cross(P b)const{return x*b.y-y*b.x;}
+    ld len()const{return sqrtl(x*x+y*y);}
+    ld len2()const{return x*x+y*y;}
+    P norm()const{return*this/len();}
+    bool operator&lt;(P b)const{return x!=b.x?x&lt;b.x:y&lt;b.y;}
+    bool operator==(P b)const{return fabs(x-b.x)&lt;EPS&&fabs(y-b.y)&lt;EPS;}};
+int sgn(ld x){return x>EPS?1:x&lt;-EPS?-1:0;}
+ld orient(P a,P b,P c){return(b-a).cross(c-a);}
+ld areaTri(P a,P b,P c){return fabs(orient(a,b,c))/2;}
+ld distPP(P a,P b){return(a-b).len();}
+ostream&operator&lt;&lt;(ostream&os,P p){return os&lt;&lt;"("&lt;&lt;p.x&lt;&lt;","&lt;&lt;p.y&lt;&lt;")";}</pre>
+
+<h3>Segment / Line Operations</h3>
+<pre>struct Seg{P a,b;
+    bool onSeg(P p)const{return sgn(orient(a,b,p))==0&&sgn((p-a).dot(p-b))&lt;=0;}
+    bool intersects(Seg s)const{
+        if(onSeg(s.a)||onSeg(s.b)||s.onSeg(a)||s.onSeg(b))return true;
+        return sgn(orient(a,b,s.a))*sgn(orient(a,b,s.b))&lt;0&&
+               sgn(orient(s.a,s.b,a))*sgn(orient(s.a,s.b,b))&lt;0;}};
+// Line-line intersection point (lines through a,b and c,d):
+P lineIntersect(P a,P b,P c,P d){ld t=(c-a).cross(d-c)/((b-a).cross(d-c));return a+(b-a)*t;}
+// Line intersection check (isIntersect):
+int ori(P o,P a,P b){ld v=(a-o).cross(b-o);return sgn(v);}
+bool isIntersect(P p1,P p2,P q1,P q2){
+    if(ori(p1,p2,q1)==0&&ori(p1,p2,q2)==0&&ori(q1,q2,p1)==0&&ori(q1,q2,p2)==0){
+        if(ori(p1,p2,q1))return false;
+        return(p1.x-q1.x)*(p2.y-q1.y)&lt;=0||(p1.y-q1.y)*(p2.x-q1.x)&lt;=0||
+               (q1.x-p1.x)*(q2.y-p1.y)&lt;=0||(q1.y-p1.y)*(q2.x-p1.x)&lt;=0;}
+    return ori(p1,p2,q1)*ori(p1,p2,q2)&lt;=0&&ori(q1,q2,p1)*ori(q1,q2,p2)&lt;=0;}
+ld ptToLine(P p,P a,P b){return fabs(orient(a,b,p))/(b-a).len();}
+ld ptToSeg(P p,P a,P b){
+    if(sgn((p-a).dot(b-a))&lt;0)return distPP(p,a);
+    if(sgn((p-b).dot(a-b))&lt;0)return distPP(p,b);
+    return ptToLine(p,a,b);}</pre>
+
+<h3>Convex Hull — O(n log n)</h3>
+<pre>vector&lt;P&gt; convexHull(vector&lt;P&gt;pts,bool inclCol=false){
+    int n=pts.size(),k=0;if(n&lt;3)return pts;
+    sort(all(pts));pts.erase(unique(all(pts)),pts.end());n=pts.size();
+    vector&lt;P&gt;hull(2*n);
+    auto cw=[&](P a,P b,P c){return sgn(orient(a,b,c))&lt;(inclCol?1:0);};
+    auto ccw=[&](P a,P b,P c){return sgn(orient(a,b,c))>(inclCol?-1:0);};
+    P p1=pts[0],p2=pts.back();vector&lt;P&gt;up={p1},dn={p1};
+    for(int i=1;i&lt;n;i++){
+        if(i==n-1||cw(p1,pts[i],p2)){
+            while(up.size()>=2&&!cw(up[up.size()-2],up.back(),pts[i]))up.pop_back();
+            up.push_back(pts[i]);}
+        if(i==n-1||ccw(p1,pts[i],p2)){
+            while(dn.size()>=2&&!ccw(dn[dn.size()-2],dn.back(),pts[i]))dn.pop_back();
+            dn.push_back(pts[i]);}}
+    vector&lt;P&gt;res;for(auto&p:up)res.push_back(p);
+    for(int i=dn.size()-2;i>0;i--)res.push_back(dn[i]);return res;}
+ld polyArea(vector&lt;P&gt;&p){ld a=0;int n=p.size();
+    for(int i=0;i&lt;n;i++)a+=p[i].cross(p[(i+1)%n]);return fabs(a)/2;}</pre>
+
+<!-- ═════════════════ 8 GAME THEORY ═════════════════ -->
+<h2 id="sec-8">8 — Game Theory</h2>
+<div class="f">
+<b>Nim:</b> $\bigoplus$ all piles. Win $\iff$ XOR $\neq 0$. &nbsp;|&nbsp; <b>Misère Nim:</b> Same unless all piles $\le 1$ (flip winner)<br>
+<b>Bogus Nim:</b> Same as Nim. &nbsp;|&nbsp; <b>Staircase Nim:</b> $\bigoplus$ of odd-indexed piles only<br>
+<b>Sprague-Grundy:</b> $G(\text{state}) = \text{mex}\{G(\text{next states})\}$. Combine independent games via XOR.<br>
+Every impartial game $\equiv$ nim pile of its Grundy value. Tree leaf $= 0$, node $= \text{mex}$ of children.<br>
+Multi-element node: $\bigoplus$ of all root values of elements.<br>
+<b>Hackenbush (tree):</b> Colon: $G(u) = \bigoplus (G(v)+1)$ for each child $v$.<br>
+<b>Hackenbush (graph):</b> Fusion: edges in a cycle $\rightarrow$ single edge. Even cycle $\rightarrow 0$, odd $\rightarrow 1$.<br>
+Bridge component tree: mark bridges; non-bridge component contributes $\#\text{edges} \pmod{2}$.<br>
+<b>Wythoff:</b> $(a,b)$ P-pos $\iff a = \lfloor k\varphi \rfloor, b = \lfloor k\varphi^2 \rfloor$ for some $k \ge 0$.<br>
+<b>MEX:</b> minimum excludant = smallest non-negative integer not in set<br>
+Brute force small cases first to find pattern!
+</div>
+
+<!-- ═════════════════ 9 ALGORITHMS ═════════════════ -->
+<h2 id="sec-9">9 — Algorithms &amp; Misc</h2>
+<h3>Big Integer (+ − × print)</h3>
+<pre>struct BigInt{
+    string s;BigInt(string s="0"):s(s){}
+    BigInt operator+(const BigInt&b)const{
+        string a=s,c=b.s;int n=max(a.size(),c.size());
+        a.insert(0,n-a.size(),'0');c.insert(0,n-c.size(),'0');
+        string res(n+1,'0');int carry=0;
+        for(int i=n-1;i>=0;i--){int d=(a[i]-'0')+(c[i]-'0')+carry;
+            carry=d/10;res[i+1]='0'+d%10;}
+        res[0]='0'+carry;
+        int i=0;while(i&lt;n&&res[i]=='0')i++;return BigInt(res.substr(i?i:n));}
+    BigInt operator-(const BigInt&b)const{
+        string a=s,c=b.s;int n=max(a.size(),c.size());
+        a.insert(0,n-a.size(),'0');c.insert(0,n-c.size(),'0');
+        bool neg=(a&lt;c);if(neg)swap(a,c);
+        string res(n,'0');int borrow=0;
+        for(int i=n-1;i>=0;i--){int d=(a[i]-'0')-(c[i]-'0')-borrow;
+            if(d&lt;0){d+=10;borrow=1;}else borrow=0;res[i]='0'+d;}
+        int i=0;while(i&lt;n-1&&res[i]=='0')i++;
+        return BigInt((neg?"-":"")+res.substr(i));}
+    BigInt operator*(const BigInt&b)const{
+        string a=s,c=b.s;int an=a.size(),cn=c.size(),n=an+cn;
+        string res(n,'0');
+        for(int i=an-1;i>=0;i--){int carry=0;
+            for(int j=cn-1;j>=0;j--){
+                int d=(a[i]-'0')*(c[j]-'0')+(res[i+j+1]-'0')+carry;
+                carry=d/10;res[i+j+1]='0'+d%10;}
+            res[i]+=carry;}
+        int i=0;while(i&lt;n-1&&res[i]=='0')i++;return BigInt(res.substr(i));}
+    bool operator&lt;(const BigInt&b)const{
+        if(s.size()!=b.s.size())return s.size()&lt;b.s.size();return s&lt;b.s;}
+    friend ostream&operator&lt;&lt;(ostream&os,const BigInt&b){return os&lt;&lt;b.s;}
+};</pre>
+
+<h3>Matrix Exponentiation</h3>
+<pre>typedef vector&lt;vector&lt;ll&gt;&gt;Mat;
+Mat matmul(const Mat&A,const Mat&B,ll mod=MOD){
+    int n=A.size();Mat C(n,vl(n,0));
+    for(int i=0;i&lt;n;i++)for(int k=0;k&lt;n;k++)if(A[i][k])
+        for(int j=0;j&lt;n;j++)C[i][j]=(C[i][j]+A[i][k]*B[k][j])%mod;
+    return C;}
+Mat matpow(Mat A,ll p,ll mod=MOD){
+    int n=A.size();Mat R(n,vl(n,0));for(int i=0;i&lt;n;i++)R[i][i]=1;
+    for(;p;p>>=1){if(p&1)R=matmul(R,A,mod);A=matmul(A,A,mod);}return R;}
+// Fibonacci: [[1,1],[1,0]]^n[0][1]=F(n)
+// Dice sum f(n)=Σf(n-k) k=1..6: 6x6 transition matrix
+// Throwing dice state vector Vi and transition T:
+// Vi=T*Vi-1; ans=(T^n)[0][0] where T[0]={1,1,1,1,1,1}
+// other rows shift: T[1]={1,0,...}, T[2]={0,1,0,...}, etc.</pre>
+
+<h3>2D Prefix Sum</h3>
+<pre>// Build (1-indexed):
+for(int i=1;i&lt;=n;i++)for(int j=1;j&lt;=m;j++)
+    psum[i][j]=a[i][j]+psum[i-1][j]+psum[i][j-1]-psum[i-1][j-1];
+// Query sum [r1,c1]..[r2,c2] (1-indexed):
+ll qsum(int r1,int c1,int r2,int c2){
+    return psum[r2][c2]-psum[r1-1][c2]-psum[r2][c1-1]+psum[r1-1][c1-1];}</pre>
+
+<h3>Binary Search Templates</h3>
+<pre>// Last true in [lo,hi] (T..TF..F):
+ll bsLast(ll lo,ll hi,auto P){
+    while(lo&lt;hi){ll m=(lo+hi+1)/2;if(P(m))lo=m;else hi=m-1;}return lo;}
+// First true in [lo,hi] (F..FT..T):
+ll bsFirst(ll lo,ll hi,auto P){
+    while(lo&lt;hi){ll m=(lo+hi)/2;if(P(m))hi=m;else lo=m+1;}return lo;}
+// Floating point (esp=max error):
+ld bsFloat(ld lo,ld hi,ld esp,auto P){
+    while(hi-lo>esp){ld m=(lo+hi)/2;if(P(m))lo=m;else hi=m;}return lo;}
+// Ternary search unimodal max:
+ld ternary(ld lo,ld hi,auto f){
+    for(int i=0;i&lt;200;i++){ld m1=lo+(hi-lo)/3,m2=hi-(hi-lo)/3;
+        if(f(m1)&lt;f(m2))lo=m1;else hi=m2;}return(lo+hi)/2;}</pre>
+
+<h3>Meet in the Middle</h3>
+<pre>// Max subset sum &lt;= T
+ll mitm(vector&lt;int&gt;&a,ll T){
+    int n=a.size(),h=n/2;
+    auto sums=[&](int st,int en){vector&lt;ll&gt;s;
+        for(int mask=0;mask&lt;(1&lt;&lt;(en-st));mask++){ll sum=0;
+            for(int i=0;i&lt;en-st;i++)if(mask>>i&1)sum+=a[st+i];s.push_back(sum);}
+        sort(all(s));s.erase(unique(all(s)),s.end());return s;};
+    auto s1=sums(0,h),s2=sums(h,n);ll ans=0;
+    for(ll x:s1){if(x>T)continue;
+        auto it=upper_bound(all(s2),T-x);
+        if(it!=s2.begin())ans=max(ans,x+*prev(it));}return ans;}
+// TC: O(2^(n/2+1))</pre>
+
+<h3>Monotonic Stack (Next Greater)</h3>
+<pre>vi nextGreater(vi&a){int n=a.size();vi res(n,-1);stack&lt;int&gt;stk;
+    for(int i=n-1;i>=0;i--){
+        while(!stk.empty()&&a[i]>=a[stk.top()])stk.pop();
+        res[i]=stk.empty()?-1:stk.top();stk.push(i);}return res;}
+// Example: 3 1 5 4 10 → next greater indices: 2 2 4 4 -1
+// Previous smaller: iterate forward, pop when a[i]&lt;=a[stk.top()]</pre>
+
+<h3>Bit Tricks &amp; Hacks</h3>
+<pre>// __builtin_popcount(x)/__builtin_popcountll(x): count set bits
+// __builtin_clz(x): leading zeros  |  __builtin_ctz(x): trailing zeros
+// x & -x: lowest set bit  |  x & (x-1): remove lowest set bit
+// Next permutation with same popcount:
+int nextPerm(int v){int t=v|(v-1);return(t+1)|(((~t&-~t)-1)>>(__builtin_ctz(v)+1));}
+// Iterate all non-empty subsets: for(int s=mask;s;s=(s-1)&mask){...}
+// count 1s from 1 to n: setBitsTo(n) [see 2]</pre>
+
+<h3>Bitset C++ Tricks</h3>
+<pre>bitset&lt;17&gt;BS; BS[1]=BS[7]=1;
+cout&lt;&lt;BS._Find_first()&lt;&lt;endl;       // prints 1 (first set bit)
+BS._Find_next(idx); // first set bit after idx; returns BS.size() if none
+// Print all set bits:
+for(int i=BS._Find_first();i&lt;BS.size();i=BS._Find_next(i)) cout&lt;&lt;i&lt;&lt;endl;
+// b.count()=# set bits O(N/64)  |  b.to_string()  |  b.any() O(N/64)</pre>
+
+<h3>Random Generator</h3>
+<pre>mt19937 rng(chrono::steady_clock::now().time_since_epoch().count());
+mt19937_64 rng64(chrono::steady_clock::now().time_since_epoch().count());
+int randInt(int l,int r){return uniform_int_distribution&lt;int&gt;(l,r)(rng);}
+ll randLL(ll l,ll r){return uniform_int_distribution&lt;ll&gt;(l,r)(rng64);}
+shuffle(all(v),rng);</pre>
+
+<h3>Knight Moves &amp; Directions</h3>
+<pre>int KX[]={2,1,-1,-2,-2,-1,1,2};
+int KY[]={1,2,2,1,-1,-2,-2,-1};
+int DX4[]={0,0,1,-1},DY4[]={1,-1,0,0};
+int DX8[]={-1,-1,-1,0,0,1,1,1},DY8[]={-1,0,1,-1,1,-1,0,1};</pre>
+
+<!-- ═════════════════ 10 QUICK REFERENCE ═════════════════ -->
+<h2 id="sec-10">10 — Quick Reference</h2>
+<h3>Complexity Guide</h3>
+<table>
+<tr><th>$n$</th><th>Max Complexity (~$10^8$ ops/s)</th></tr>
+<tr><td>$\le 10$</td><td>$\mathcal{O}(n!)$ permutations</td></tr>
+<tr><td>$\le 20$</td><td>$\mathcal{O}(2^n)$ bitmask DP</td></tr>
+<tr><td>$\le 50$</td><td>$\mathcal{O}(n^4)$</td></tr>
+<tr><td>$\le 100$</td><td>$\mathcal{O}(n^3)$ Floyd, MCM, DP</td></tr>
+<tr><td>$\le 500$</td><td>$\mathcal{O}(n^2 \log n)$</td></tr>
+<tr><td>$\le 5{,}000$</td><td>$\mathcal{O}(n^2)$</td></tr>
+<tr><td>$\le 100{,}000$</td><td>$\mathcal{O}(n \log^2 n)$</td></tr>
+<tr><td>$\le 1{,}000{,}000$</td><td>$\mathcal{O}(n \log n)$</td></tr>
+<tr><td>$\le 10{,}000{,}000$</td><td>$\mathcal{O}(n)$</td></tr>
+</table>
+
+<h3>Max Divisors by Range</h3>
+<table>
+<tr><th>$n \le$</th><th>Max #divisors</th><th>Achieved at</th></tr>
+<tr><td>$10^3$</td><td>32</td><td>720</td></tr>
+<tr><td>$10^6$</td><td>240</td><td>720720</td></tr>
+<tr><td>$10^7$</td><td>640</td><td>9699690</td></tr>
+<tr><td>$10^8$</td><td>768</td><td>98280000</td></tr>
+<tr><td>$10^9$</td><td>1344</td><td>735134400</td></tr>
+<tr><td>$10^{12}$</td><td>6720</td><td>963761198400</td></tr>
+</table>
+
+<h3>Useful Constants</h3>
+<div class="f">
+$\pi \approx 3.14159265358979$ &nbsp;|&nbsp; $e \approx 2.71828182845904$<br>
+$\varphi \approx 1.61803398874989$ &nbsp;|&nbsp; $\sqrt{2} \approx 1.41421356237$<br>
+$2^{30} \approx 10^9$, $2^{32} \approx 4.3 \times 10^9$, $2^{63} \approx 9.2 \times 10^{18}$ (max ll)<br>
+$10^9+7$ prime &nbsp;|&nbsp; $998244353 = 119 \times 2^{23} + 1$ prime (NTT-friendly)<br>
+$\log_2(10^6) \approx 20$, $\log_2(10^9) \approx 30$, $\log_2(10^{18}) \approx 60$<br>
+$2^{10} = 1024$, $2^{20} \approx 10^6$, $2^{40} \approx 10^{12}$
+</div>
+
+<h3>Graph Properties</h3>
+<div class="f">
+<b>Euler circuit</b> (undir): all degrees even; (dir): in-deg = out-deg for all<br>
+<b>Euler path:</b> exactly 2 odd-degree nodes (undirected)<br>
+<b>Bipartite:</b> no odd cycles &nbsp;|&nbsp; <b>Tree:</b> connected + $n-1$ edges<br>
+<b>König's:</b> min vertex cover = max matching (bipartite)<br>
+<b>Dilworth:</b> min chain cover = max antichain (DAG/partial order)<br>
+<b>Max independent set</b> = $n -$ max matching (bipartite)<br>
+<b>DAG:</b> longest path via topo sort + DP
+</div>
+
+<h3>Sqrt Tricks</h3>
+<div class="f">
+$\cdot$ Block size $b$: if $\mathcal{O}(n/b+b) \rightarrow b=\sqrt{n}$; if $\mathcal{O}(n/b+b\cdot f) \rightarrow b=\sqrt{n/f}$<br>
+$\cdot$ MO without remove: for $L$ in block, $R$ only increases<br>
+$\cdot$ Sqrt by time: keep $\sqrt{n}$ updates + brute each query $\mathcal{O}(\sqrt{n})$<br>
+$\cdot$ If sum of $N$ pos numbers is $S$, at most $\sqrt{S}$ distinct values<br>
+$\cdot$ Baby-step Giant-step: discrete log in $\mathcal{O}(\sqrt{p})$<br>
+$\cdot$ Randomization often works when exact solution is hard
+</div>
+
+<h3>Catalan Counting Reference</h3>
+<div class="f">
+$C_n$ counts: $n$ pairs of matched parentheses; triangulations of $(n+2)$-gon;<br>
+$n$ non-crossing chords on $2n$ pts; monotone paths not above diagonal;<br>
+stack-sortable permutations of length $n$; rooted full binary trees with $n+1$ leaves;<br>
+Dyck words of len $2n$; permutations of len $n$ with no 3-term increasing subseq;<br>
+ways to tile staircase of height $n$ with $n$ rectangles<br>
+$C_{n,k} = \frac{k+1}{n+1} \binom{2n-k}{n-k}$: seqs of $2n$ with first $k$ being '('<br>
+Narayana $N(n,k) = \frac{1}{n} \binom{n}{k} \binom{n}{k-1}$: $n$ bracket pairs with $k$ nestings
+</div>
+
+</div><!-- .page -->
+</body>
+</html>
